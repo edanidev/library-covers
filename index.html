@@ -377,6 +377,7 @@ html.admin-mode body{overflow:auto!important}
   const txt = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 300);
   const safeHttp = u => { const s = String(u == null ? '' : u).trim(); return /^https:\/\/[^\s]+\.[^\s]+/i.test(s) ? s : ''; };
   const safeWeb = u => { const s = String(u == null ? '' : u).trim(); return /^https?:\/\/[^\s]+/i.test(s) ? s.replace(/^http:\/\//i,'https://') : ''; };
+  const REMOTE_COVER_MAP = 'https://raw.githubusercontent.com/edanidev/library-covers/main/cover-map.json';
   const normQ = s => String(s ?? '').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[-_/\\.]+/g,' ').replace(/\s+/g,' ').trim();
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -463,6 +464,24 @@ html.admin-mode body{overflow:auto!important}
         if (url) window.COVERS[id] = url; else delete window.COVERS[id];
         changed = true;
       });
+
+      // دمج خريطة الأغلفة المنشورة على GitHub فوراً بعد كل تحديث OCR
+      try {
+        const rctrl = new AbortController();
+        const rtimer = setTimeout(() => rctrl.abort(), 2500);
+        let remote = null;
+        try {
+          const rres = await fetch(REMOTE_COVER_MAP, { cache: 'no-store', signal: rctrl.signal });
+          if (rres.ok) remote = await rres.json();
+        } finally { clearTimeout(rtimer); }
+        if (remote && typeof remote === 'object') {
+          window.COVERS = window.COVERS || (window.COVERS = {});
+          Object.keys(remote).forEach(id => {
+            const url = safeHttp(remote[id]);
+            if (/^\d+$/.test(id) && url) { window.COVERS[id] = url; changed = true; }
+          });
+        }
+      } catch (e) { /* الخريطة العامة اختيارية، والنسخة المحلية تعمل كاحتياطي */ }
 
       function applySiteUpdates(site) {
         const extra = $('siteExtra');
