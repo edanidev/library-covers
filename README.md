@@ -1,74 +1,74 @@
 # مكتبة الأطفال والناشئة — مستودع الأغلفة الذكي
 
-هذا المستودع يخدم غرضين في مكان واحد:
+يخدم هذا المستودع غرضين:
 
-1. **استضافة الأغلفة** عبر `covers/` لتُقرأ من `raw.githubusercontent.com`.
-2. **أتمتة التعرّف على الكتاب** عند رفع غلاف جديد: OCR → مطابقة مع الفهرس → تحديث `cover-map.json` و`updates.json` تلقائياً.
+1. **استضافة الأغلفة** في `covers/` لتُقرأ من `raw.githubusercontent.com`.
+2. **أتمتة مطابقة الغلاف بالكتاب** عند كل دفع: اسم الملف أولاً، ثم OCR عربي/إنجليزي، ثم تحديث `cover-map.json` و`updates.json`.
 
-> المستودع يجب أن يكون **عاماً (public)** حتى تعمل روابط `raw.githubusercontent.com` في الموقع الثابت.
+> المستودع يجب أن يكون **عاماً (public)** حتى تعمل الروابط في الموقع الثابت.
 
 ## سير العمل
 
 ```
-رفع صورة إلى covers/
-        ↓
-GitHub Actions: tesseract (ara+eng) + مطابقة ضبابية مع catalog-index.json
-        ↓
-cover-map.json  +  ocr-report.csv  +  updates.json
-        ↓
-Vercel يعيد النشر → الغلاف يظهر في الموقع خلال دقائق
+رفع صورة إلى covers/  (أو تعديل overrides.csv / ignored-covers.txt / الفهرس)
+                ↓
+GitHub Actions → مطابقة بالاسم + OCR متعدد المحاولات
+                ↓
+cover-map.json + updates.json + ocr-report.csv + needs-review.md
+                ↓
+الموقع يقرأ cover-map.json العام وقت التحميل → الغلاف يظهر فوراً بلا إعادة نشر
 ```
 
-## رفع غلاف جديد
+## رفع غلاف جديد — الطريقة المفضّلة
 
-- ضع الصور داخل `covers/` فقط.
-- الصيغ المقبولة: `.webp`، `.jpg`، `.jpeg`، `.png`.
-- يُفضّل اسم ملف لاتيني قصير مثل `sh_070.webp` أو `ladybird_12.webp`.
-- بعد الدفع، افتح تبويب **Actions** لمشاهدة نتيجة المطابقة.
-- الملفات التي لا تُطابق تظهر في `ocr-report.csv` بحالة `needs_review` ولا تُضاف إلى الموقع.
+- ضع الصورة داخل `covers/` بالصيغة `.webp` أو `.jpg` أو `.jpeg` أو `.png`.
+- **سمِّ الملف بعنوان الكتاب كما يظهر في الفهرس**، مع استبدال المسافات بشرطة سفلية:
+  - `حلم_نور.webp` → يُطابق الكتاب `8615` تلقائياً بدرجة `1.000`.
+  - `أنشودة_العيد.webp` → يُطابق العنوان مباشرة دون الحاجة إلى OCR.
+- بعد الدفع، افتح تبويب **Actions**؛ سترى عدد المطابقات وحالة كل صورة في `ocr-report.csv`.
+- الغلاف يظهر في الموقع بعد تحديث الـ CDN لرابط `raw.githubusercontent.com` (عادة 30–60 ثانية) دون أي نشر جديد.
 
-## تصحيح أي مطابقة يدوياً
+إن كان اسم الملف عاماً مثل `sh_070.webp`، فسيُستخدم OCR؛ وإذا فشل، يظهر الملف في `needs-review.md` مع النص المقروء.
 
-افتح `overrides.csv` وأضف سطراً:
+## تصحيح مطابقة أو استبعاد صورة
 
 ```csv
+# overrides.csv — إجبار معرّف كتاب
 file,id
-ladybird_12.webp,6353
+sh_070.webp,6353
 ```
 
-ثم ادفع التغيير؛ سيعمل الـ workflow فوراً ويستخدم المعرّف المكتوب بدل OCR.
-
-## إذا كان مصدر الموقع في مستودع آخر
-
-انسخ مجلد `site-workflow/` إلى جذر مستودع الموقع، ثم تأكد أن المتغيرات في
-`site-workflow/.github/workflows/sync-updates.yml` تشير إلى هذا المستودع:
-
-```yaml
-COVER_OWNER: edanidev
-COVER_REPO: library-covers
-COVER_BRANCH: main
+```txt
+# ignored-covers.txt — صورة مكررة لغلاف آخر، لا تُنشر
+0.webp
 ```
 
-سيقوم workflow آخر كل 10 دقائق بقراءة `cover-map.json` العام ودمجه في `updates.json`
-بصلاحيات `GITHUB_TOKEN` الخاصة بمستودع الموقع — **لا يحتاج أي PAT مشترك**.
+أي تعديل على هذين الملفين يُعيد تشغيل المطابقة تلقائياً (كلاهما مضاف إلى مسارات الـ workflow).
+
+## الملفات الناتجة
+
+| الملف | الوصف |
+| --- | --- |
+| `cover-map.json` | الخريطة العامة: `book_id` → رابط `https://raw...` كامل. يقرأها الموقع مباشرة. |
+| `updates.json` | نسخة احتياطية داخل النشر الثابت، تُحدَّث من الخريطة نفسها. |
+| `ocr-report.csv` | حالة كل صورة: `seeded` / `matched` / `ignored` / `needs_review`. |
+| `needs-review.md` | قائمة الصور التي تحتاج اسماً أو سطر override، مع أفضل نص مقروء. |
 
 ## اختبار محلي
 
 ```bash
 # Windows: ثبّت Tesseract مع لغة ara ثم:
 python -m pip install pytesseract pillow
-$env:GITHUB_REPOSITORY="edanidev/library-covers"
-$env:GITHUB_REF_NAME="main"
+$env:TESSDATA_PREFIX = "C:\Program Files\Tesseract-OCR\tessdata"
+$env:GITHUB_REPOSITORY = "edanidev/library-covers"
+$env:GITHUB_REF_NAME = "main"
 python scripts/ocr_covers.py --all --no-update
 ```
 
-النتيجة: `ocr-report.csv` و`cover-map.json` (بدون تعديل `updates.json`).
-
 ## الأمان والقيود
 
-- لا توجد رموز PAT داخل أي ملف. الـ workflow يستخدم `GITHUB_TOKEN` فقط.
-- الصلاحية المطلوبة: `contents: write` (تُضبط في إعدادات المستودع).
-- `covers.js` يبقى `window.COVERS = {};` و`COVER_BASE` فارغاً؛ الأغلفة كلها روابط `https://` كاملة.
-- أداة بناء الحزم تتجاهل مجلد `covers/`، لذلك لا تُضمّن صور داخل ZIP.
-- نصوص الموقع لا تتغير؛ فقط خريطة `updates.json.covers` تُحدَّث.
-- إذا كانت أول صفحة في ملف PDF/CBR ليست الغلاف، استخدم `overrides.csv`.
+- لا توجد رموز PAT داخل أي ملف؛ الـ workflow يستخدم `GITHUB_TOKEN` فقط.
+- الصلاحية المطلوبة: `contents: write`.
+- `covers.js` يبقى `window.COVERS = {};` و`COVER_BASE` فارغاً؛ كل الأغلفة روابط `https://` كاملة.
+- أداة بناء الحزم تتجاهل `covers/`، لذلك لا تُضمّن صور داخل ZIP.
+- لا يمكن عرض غلافين لكتاب واحد؛ إذا وُجد ملفان، أضف أحدهما إلى `ignored-covers.txt`.
