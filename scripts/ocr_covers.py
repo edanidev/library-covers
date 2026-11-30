@@ -182,6 +182,21 @@ def main() -> None:
             ocr = make_ocr()
         text = ocr(path)
 
+        # اسم الملف غالباً يكون عنوان الكتاب؛ استخدمه كدليل عند ضعف OCR
+        match_text = text
+        if forced is None:
+            hint = re.sub(r"[_-]+", " ", path.stem)
+            hint_best = (0.0, None)
+            for book in books:
+                bid_book = int(book["id"])
+                if bid_book in used_ids:
+                    continue
+                value = score(hint, book)
+                if value > hint_best[0]:
+                    hint_best = (value, bid_book)
+            if hint_best[0] >= max(args.threshold, 0.75):
+                match_text = hint
+
         if forced is not None:
             bid, title, score_value = forced, by_id.get(forced, {}).get("t", ""), 1.0
         else:
@@ -190,7 +205,7 @@ def main() -> None:
                 bid_book = int(book["id"])
                 if bid_book in used_ids:
                     continue
-                value = score(text, book)
+                value = score(match_text, book)
                 if value >= args.threshold:
                     ranked.append((value, bid_book, book.get("t", "")))
             ranked.sort(key=lambda x: (-x[0], x[1]))
