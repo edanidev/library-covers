@@ -30,6 +30,7 @@ UPDATES_FILE = ROOT / "updates.json"
 OVERRIDES_FILE = ROOT / "overrides.csv"
 REPORT_FILE = ROOT / "ocr-report.csv"
 REVIEW_FILE = ROOT / "needs-review.md"
+IGNORED_FILE = ROOT / "ignored-covers.txt"
 
 IMAGE_EXT = {".webp", ".jpg", ".jpeg", ".png"}
 GENERIC_PREFIX = re.compile(r"^(?:img|image|cover|scan|page|pic|sh)\s*[-_\s]*\d+\s*", re.I)
@@ -46,6 +47,8 @@ def normalize(text: str) -> str:
         s = s.replace(a, b)
     for ar, en in zip("٠١٢٣٤٥٦٧٨٩", "0123456789"):
         s = s.replace(ar, en)
+    # Arabic punctuation (؟ ، ؛ ...) lives inside the Arabic Unicode block.
+    s = re.sub(r"[\u0609\u060a\u060c\u060d\u061b\u061e\u061f\u066a-\u066d]", " ", s)
     s = re.sub(r"[^\w\u0600-\u06FF ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip().lower()
 
@@ -86,7 +89,7 @@ def score(text: str, book: dict) -> float:
 
     # OCR frequently drops or swaps one letter (حكايات -> حكايا, ودمنة -> ودضئة).
     # Accept a title when most of its meaningful words appear approximately.
-    if shared and len(title) >= 12 and len(tb) >= 2:
+    if shared and len(tb) >= 2:
         matched = sum(
             1 for token in tb
             if any(SequenceMatcher(None, token, cand).ratio() >= 0.82 for cand in ta)
@@ -194,6 +197,16 @@ def load_overrides() -> dict:
     return out
 
 
+def load_ignored() -> set:
+    """Covers that are intentionally not published (duplicates of another file)."""
+    if not IGNORED_FILE.exists():
+        return set()
+    return {
+        line.strip() for line in IGNORED_FILE.read_text(encoding="utf-8-sig").splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    }
+
+
 def cover_url(filename: str) -> str:
     repo = os.environ.get("GITHUB_REPOSITORY", "edanidev/library-covers")
     branch = os.environ.get("GITHUB_REF_NAME", "main")
@@ -216,6 +229,7 @@ def main() -> None:
     by_id = {int(b["id"]): b for b in books}
     old_map = load_map()
     overrides = load_overrides()
+    ignored = load_ignored()
 
     # filename -> id, recovered from the current map URLs
     seeded = {}
@@ -237,25 +251,16 @@ def main() -> None:
         forced = overrides.get(name)
         title_of = lambda bid: by_id.get(bid, {}).get("t", "")
 
+        if name in ignored:
+            rows.append([name, "ignored", "", "", "", "", "", url])
+            continue
+
         if not args.all and (forced or name in seeded):
             bid = forced or seeded[name]
             final_map[str(bid)] = url
             used_ids.add(bid)
             rows.append([name, "seeded", bid, title_of(bid), "", "map", "", url])
             continue
-
-        if ocr is None:
-            ocr = make_ocr()
-
-        ocr_best = (0.0, None, "", "")  # score, id, title, raw text
-        for _label, text in ocr(path):
-            for book in books:
-                bid_book = int(book["id"])
-                if bid_book in used_ids:
-                    continue
-                value = score(text, book)
-                if value > ocr_best[0]:
-                    ocr_best = (value, bid_book, book.get("t", ""), text)
 
         name_best = (0.0, None, "")  # score, id, title
         for book in books:
@@ -265,6 +270,20 @@ def main() -> None:
             value = filename_score(path.stem, book)
             if value > name_best[0]:
                 name_best = (value, bid_book, book.get("t", ""))
+
+        # A clean filename is both stronger and far cheaper than OCR.
+        ocr_best = (0.0, None, "", "")  # score, id, title, raw text
+        if name_best[0] < 0.82:
+            if ocr is None:
+                ocr = make_ocr()
+            for _label, text in ocr(path):
+                for book in books:
+                    bid_book = int(book["id"])
+                    if bid_book in used_ids:
+                        continue
+                    value = score(text, book)
+                    if value > ocr_best[0]:
+                        ocr_best = (value, bid_book, book.get("t", ""), text)
 
         # A clean filename is stronger evidence than noisy OCR.
         if name_best[0] >= 0.82:
@@ -304,7 +323,8 @@ def main() -> None:
         "هذه الصور لم تُطابق تلقائياً، لذلك لا تظهر في الموقع.",
         "لإظهار أي صورة:**أعد تسميتها بعنوان الكتاب الموجود في الفهرس**،",
         "أو أضف سطراً في `overrides.csv` بالصيغة `filename.webp,book_id` ثم ادفع التغيير؛",
-        "سيُعاد تشغيل OCR تلقائياً ويظهر الغلاف دون إعادة نشر للموقع.",
+        "وإن كانت الصورة مكررة لغلاف آخر فأضف اسمها إلى `ignored-covers.txt`.",
+        "سيُعاد تشغيل المطابقة تلقائياً ويظهر الغلاف دون إعادة نشر للموقع.",
         "",
         "| الصورة | الحالة | أفضل نص مقروء |",
         "| --- | --- | --- |",

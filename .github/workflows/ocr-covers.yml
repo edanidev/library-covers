@@ -6,6 +6,7 @@ on:
     paths:
       - 'covers/**'
       - 'overrides.csv'
+      - 'ignored-covers.txt'
       - 'catalog-index.json'
       - 'scripts/ocr_covers.py'
   workflow_dispatch:
