@@ -475,11 +475,13 @@ html.admin-mode body{overflow:auto!important}
           if (rres.ok) remote = await rres.json();
         } finally { clearTimeout(rtimer); }
         if (remote && typeof remote === 'object') {
-          window.COVERS = window.COVERS || (window.COVERS = {});
+          const remoteCovers = {};
           Object.keys(remote).forEach(id => {
             const url = safeHttp(remote[id]);
-            if (/^\d+$/.test(id) && url) { window.COVERS[id] = url; changed = true; }
+            if (/^\d+$/.test(id) && url) remoteCovers[id] = url;
           });
+          // الخريطة العامة هي المرجع عند توفرها، والنسخة المحلية تعمل كاحتياطي فقط
+          if (Object.keys(remoteCovers).length) { window.COVERS = remoteCovers; changed = true; }
         }
       } catch (e) { /* الخريطة العامة اختيارية، والنسخة المحلية تعمل كاحتياطي */ }
 
