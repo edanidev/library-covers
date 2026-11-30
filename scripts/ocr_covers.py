@@ -45,23 +45,49 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def arabic_ratio(s: str) -> float:
+    if not s:
+        return 0.0
+    return sum("\u0600" <= ch <= "\u06FF" for ch in s) / len(s)
+
+
+def meaningful(s: str) -> set:
+    return {t for t in s.split() if len(t) >= 3 and not t.isdigit()}
+
+
+def usable_ocr(text: str) -> bool:
+    a = normalize(text)
+    words = meaningful(a)
+    return len(a) >= 10 and len(words) >= 2 and arabic_ratio(a) >= 0.25
+
+
 def score(text: str, book: dict) -> float:
     a = normalize(text)
     title = normalize(book.get("t", ""))
-    if not a or not title:
+    if not usable_ocr(a) or len(title) < 5 or arabic_ratio(title) < 0.4:
         return 0.0
-    if title in a or a in title and len(a) > 4:
-        return 0.97
-    ta, tb = set(a.split()), set(title.split())
-    jaccard = len(ta & tb) / max(1, len(ta | tb))
+
+    ta, tb = meaningful(a), meaningful(title)
+    shared = ta & tb
+    if not shared:
+        return 0.0
+
+    jaccard = len(shared) / max(1, len(ta | tb))
     seq = SequenceMatcher(None, a, title).ratio()
     base = 0.55 * jaccard + 0.45 * seq
-    au = normalize(book.get("au", ""))
-    ser = normalize(book.get("ser", ""))
-    if au:
-        base = max(base, (0.55 * jaccard + 0.45 * SequenceMatcher(None, a, au).ratio()) * 0.75)
-    if ser and len(ser) > 3 and ser in a:
-        base = max(base, 0.72)
+    if title in a and len(title) >= 6:
+        base = max(base, 0.95 if len(shared) >= max(1, len(tb) // 2) else 0.75)
+
+    for field, weight in (("au", 0.75), ("ser", 0.70)):
+        value = normalize(book.get(field, ""))
+        if len(value) < 6 or arabic_ratio(value) < 0.4:
+            continue
+        vtokens = meaningful(value)
+        vshared = ta & vtokens
+        if not vshared:
+            continue
+        vscore = 0.55 * len(vshared) / max(1, len(ta | vtokens)) + 0.45 * SequenceMatcher(None, a, value).ratio()
+        base = max(base, vscore * weight)
     return base
 
 
