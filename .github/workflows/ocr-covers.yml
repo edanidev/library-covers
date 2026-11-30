@@ -42,7 +42,7 @@ jobs:
 
       - name: Commit generated map
         run: |
-          git add cover-map.json updates.json ocr-report.csv
+          git add cover-map.json updates.json ocr-report.csv needs-review.md
           if git diff --cached --quiet; then
             echo "No map changes."
             exit 0
