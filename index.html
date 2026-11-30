@@ -377,7 +377,7 @@ html.admin-mode body{overflow:auto!important}
   const txt = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 300);
   const safeHttp = u => { const s = String(u == null ? '' : u).trim(); return /^https:\/\/[^\s]+\.[^\s]+/i.test(s) ? s : ''; };
   const safeWeb = u => { const s = String(u == null ? '' : u).trim(); return /^https?:\/\/[^\s]+/i.test(s) ? s.replace(/^http:\/\//i,'https://') : ''; };
-  const REMOTE_COVER_MAP = 'https://raw.githubusercontent.com/edanidev/library-covers/main/cover-map.json';
+  const remoteCoverMapUrl = () => 'https://raw.githubusercontent.com/edanidev/library-covers/main/cover-map.json?t=' + Date.now();
   const normQ = s => String(s ?? '').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[-_/\\.]+/g,' ').replace(/\s+/g,' ').trim();
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -471,7 +471,7 @@ html.admin-mode body{overflow:auto!important}
         const rtimer = setTimeout(() => rctrl.abort(), 2500);
         let remote = null;
         try {
-          const rres = await fetch(REMOTE_COVER_MAP, { cache: 'no-store', signal: rctrl.signal });
+          const rres = await fetch(remoteCoverMapUrl(), { cache: 'no-store', signal: rctrl.signal });
           if (rres.ok) remote = await rres.json();
         } finally { clearTimeout(rtimer); }
         if (remote && typeof remote === 'object') {
