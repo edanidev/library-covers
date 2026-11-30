@@ -1,0 +1,52 @@
+name: OCR covers → updates.json
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'covers/**'
+      - 'overrides.csv'
+      - 'catalog-index.json'
+      - 'scripts/ocr_covers.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ocr-covers
+  cancel-in-progress: true
+
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Tesseract with Arabic data
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ara
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install OCR libraries
+        run: python -m pip install --upgrade pip pytesseract pillow
+
+      - name: Run OCR matcher
+        run: python scripts/ocr_covers.py --threshold 0.58
+
+      - name: Commit generated map
+        run: |
+          git add cover-map.json updates.json ocr-report.csv
+          if git diff --cached --quiet; then
+            echo "No map changes."
+            exit 0
+          fi
+          git -c user.name="library-bot" -c user.email="bot@users.noreply.github.com" \
+            commit -m "chore: sync OCR cover map [skip ci]"
+          git push

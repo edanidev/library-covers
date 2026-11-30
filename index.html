@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="مكتبة الأطفال والناشئة — أكثر من 15,000 عنوان من القصص والموسوعات، بحث سهل وتحميل مباشر مجاني بلا تسجيل." />
+<meta name="theme-color" content="#0f3d3e" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; font-src 'self' data:; connect-src 'self' https:; form-action 'self' mailto:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
+<title>مكتبة الأطفال والناشئة | Young Learners Library</title>
+<base href="/" />
+<link rel="icon" type="image/png" href="assets/brand/logo-128.png" />
+<style>
+:root{--bg:#fff8ef;--paper:#faf3e7;--surface:#fff;--ink:#0f3d3e;--ink2:#164e4f;--muted:#5c6f6a;--line:#e7ddc9;--teal:#006a66;--teal2:#177e7a;--tealSoft:#e3efeb;--gold:#f2b33d;--goldSoft:#fdeecb;--coral:#d63f27;--coralSoft:#fff1ee;--error:#c0392b;--shadow:0 14px 34px rgba(15,61,62,.1);--radius:1rem}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 "Segoe UI",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+h1,h2,h3,h4,p{margin:0 0 .75rem}h1,h2,h3,h4{line-height:1.3;font-weight:700}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:-100px;inset-inline-start:1rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:999px;font-weight:700}
+.skip-link:focus{top:1rem}
+.container{width:min(1240px,calc(100% - 2rem));margin-inline:auto}
+.section{padding:clamp(3rem,7vw,5.5rem) 0}.section-alt{background:var(--paper)}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.eyebrow{display:block;font-size:.78rem;font-weight:700;color:var(--teal2);margin-bottom:.3rem}
+.section-head p{max-width:62ch;color:var(--muted);font-size:.94rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.55rem 1.15rem;border:1px solid transparent;border-radius:999px;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--coral);color:#fff}.btn-primary:hover{background:#b93621}
+.btn-teal{background:var(--teal);color:#fff}.btn-soft{background:var(--tealSoft);color:var(--teal)}.btn-soft:hover{background:#d2e6df}.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,248,239,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.site-header.scrolled{box-shadow:0 8px 24px rgba(15,61,62,.09)}
+body.viewing-book{overflow:hidden}
+.nav-shell{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
+.brand{display:flex;align-items:center;gap:.65rem}.brand img{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;object-fit:cover;transition:transform .2s}
+.brand:hover img{transform:scale(1.06)}.brand b{display:block;font-size:1.02rem;line-height:1.3}.brand small{display:block;color:var(--muted);font-size:.68rem}
+.nav-links{display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}.nav-links a{padding:.4rem .8rem;border-radius:999px;font-size:.88rem;font-weight:700;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{background:var(--tealSoft);color:var(--teal)}
+.header-actions{display:flex;align-items:center;gap:.5rem}
+.social-link{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:.75rem;background:var(--tealSoft);color:var(--teal);transition:.2s}
+.social-link:hover{background:var(--ink);color:var(--gold);transform:translateY(-2px)}.social-link svg{width:18px;height:18px;fill:currentColor}
+.menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:.75rem;background:#fff;place-items:center}
+.menu-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.mobile-menu{display:none;flex-direction:column;gap:.15rem;padding:.75rem 0 1rem;border-top:1px solid var(--line);max-height:calc(100vh - 5rem);overflow-y:auto;overscroll-behavior:contain}
+.mobile-menu.open{display:flex}.mobile-menu a{padding:.55rem .75rem;border-radius:.6rem;font-weight:700}.mobile-menu a:hover{background:var(--tealSoft)}
+.extra-bar:empty{display:none}.site-announce{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1rem;padding:.65rem 1rem;border-radius:.9rem;background:linear-gradient(120deg,var(--ink),var(--teal));color:#fff;font-size:.9rem}
+.site-announce a{color:#f5c45c;font-weight:700;border-bottom:1px solid currentColor}.site-notice{margin-top:1rem;padding:1rem 1.15rem;border-radius:1rem;background:#fffaf0;border:1px solid #e2ac4e;color:#4a3a1c}
+.site-notice b{display:block;color:var(--ink)}.site-quick{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.site-quick span{color:var(--muted);font-size:.85rem;font-weight:700}
+.site-quick a{padding:.4rem .8rem;border-radius:999px;background:var(--tealSoft);color:var(--teal);font-size:.85rem;font-weight:700}
+.hero{padding:clamp(3rem,7vw,5rem) 0 3rem;text-align:center;background:linear-gradient(180deg,var(--paper),var(--bg))}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .9rem;border-radius:999px;background:var(--goldSoft);color:var(--ink);font-size:.8rem}
+.hero .eyebrow svg{width:14px;height:14px;stroke:var(--coral);fill:none;stroke-width:2}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:.8rem 0}.hero-lead{max-width:56ch;margin:0 auto 1.5rem;color:var(--muted);font-size:1.05rem}
+.hero-search{display:flex;flex-wrap:wrap;gap:.6rem;max-width:672px;margin:0 auto;padding:.6rem;border-radius:1.1rem;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);text-align:start}
+.hero-search-wrap{position:relative;flex:1 1 320px;min-width:0}.hero-search-wrap svg{position:absolute;inset-inline-start:1rem;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2}
+.hero-search input{width:100%;min-height:50px;padding:.7rem 2.8rem .7rem 1rem;border:0;border-radius:.8rem;background:transparent;outline:0}
+.hero-search input:focus-visible{outline:3px solid var(--teal);outline-offset:-2px}
+.hero-search .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.hero-hint{max-width:672px;margin:.6rem auto 0;color:var(--muted);font-size:.75rem;line-height:1.7}.hero-hint b{color:var(--ink)}
+.trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.2rem;margin-top:1rem;color:var(--muted);font-size:.86rem;font-weight:700}
+.trust-row span::before{content:"✓";color:var(--teal);margin-inline-end:.35rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;max-width:880px;margin:1.8rem auto 0}
+.stat{padding:1rem .6rem;border-radius:.9rem;background:#fff;border:1px solid var(--line)}.stat b{display:block;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:.78rem}
+.stat.warn b{color:var(--error)}
+.step-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.6rem}
+.step{display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;border-radius:.9rem;background:#fff;border:1px solid var(--line)}
+.step i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tealSoft);color:var(--teal);font-style:normal;font-weight:700}
+.step b{display:block;font-size:.9rem}.step small{color:var(--muted);font-size:.78rem}
+.age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.age-card{display:flex;flex-direction:column;justify-content:space-between;gap:.7rem;padding:1.2rem;text-align:start;border:1px solid var(--line);border-radius:1rem;background:#fff;transition:.25s}
+.age-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--teal2);background:#f6fbfa}
+.age-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.3rem}
+.age-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:.9rem;font-size:1.7rem;background:var(--goldSoft)}
+.age-card:nth-child(2) .age-icon{background:var(--tealSoft);color:var(--teal)}.age-card:nth-child(3) .age-icon{background:var(--coralSoft);color:var(--coral)}.age-card:nth-child(4) .age-icon{background:#e8f0f8;color:#2e86ab}
+.age-badge{font-size:.72rem;font-weight:700;color:var(--ink);background:var(--goldSoft);border-radius:999px;padding:.3rem .65rem}
+.age-card:nth-child(2) .age-badge{background:var(--tealSoft);color:var(--teal)}.age-card:nth-child(3) .age-badge{background:var(--tertiaryFixed,#ffdad3);color:#710b00}.age-card:nth-child(4) .age-badge{background:#d9eff0;color:var(--ink)}
+.age-title{display:block;font-size:1.15rem;font-weight:700;margin:0 0 .4rem}.age-desc{display:block;font-size:.82rem;color:var(--muted);margin:0 0 .8rem;line-height:1.7}
+.age-cta{display:inline-flex;align-items:center;gap:.35rem;color:var(--teal2);font-size:.8rem;font-weight:700}.age-cta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.topic-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.75rem;margin-top:2rem}
+.cat{display:flex;flex-direction:column;align-items:center;gap:.25rem;text-align:center;padding:.85rem .4rem;border:1px solid var(--line);border-radius:.9rem;background:#fff;transition:.25s;min-height:44px}
+.cat:hover{transform:translateY(-4px);border-color:var(--teal2);box-shadow:var(--shadow)}
+.cat-icon-real{width:48px;height:48px;object-fit:contain}.cat b{font-size:.82rem}.cat small{font-size:.72rem;color:var(--muted)}.topic-count{font-size:.7rem;font-weight:700;color:var(--teal);background:var(--tealSoft);border-radius:999px;padding:.1rem .45rem}
+.catalog-toolbar{display:flex;flex-direction:column;gap:1rem;padding:1.1rem;margin-bottom:1.2rem}
+.toolbar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+.fmt-pills{display:flex;flex-wrap:wrap;gap:.4rem}.fmt-pill{border:1px solid var(--line);border-radius:999px;background:#fff;padding:.45rem .85rem;font-size:.8rem;font-weight:700;color:var(--muted)}
+.fmt-pill.active{background:var(--ink);border-color:var(--ink);color:#fff}.fmt-pill[data-fmt="miss"].active{background:var(--error);border-color:var(--error)}
+.filters{width:100%}.filters summary{cursor:pointer;font-weight:700;color:var(--teal);padding:.4rem 0}
+.filter-grid{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.6rem}.filter-grid select{min-height:40px;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.82rem}
+.filter-grid select:focus-visible{outline-color:var(--teal)}
+.status-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:var(--muted);font-size:.84rem}.status-row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.active-filter{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .6rem;border-radius:999px;background:var(--goldSoft);font-size:.76rem;font-weight:700}
+.active-filter button{border:0;background:none;color:var(--error);font-weight:700;min-width:24px;min-height:24px}
+.book-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.bk{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:.9rem;background:#fff;transition:.25s;min-width:0}
+.bk:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--teal2)}
+.bk-cover{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper)}
+.bk-cover img{width:100%;height:100%;object-fit:contain;padding:.3rem; transition:transform .3s}
+.bk:hover .bk-cover img{transform:scale(1.04)}
+.bk-fmt{position:absolute;top:.45rem;inset-inline-start:.45rem;padding:.1rem .45rem;border-radius:.4rem;background:rgba(15,61,62,.92);color:var(--gold);font-size:.66rem;font-weight:700}
+.bk-body{display:flex;flex-direction:column;gap:.15rem;padding:.55rem .6rem .7rem;min-width:0}
+.bk-title{font-size:.82rem;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;overflow-wrap:anywhere}
+.bk-pub{font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk.miss{border-color:#e0a49d;background:var(--coralSoft)}.bk.miss:hover{border-color:var(--error)}
+.bk.miss .bk-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;border:2px dashed rgba(192,57,43,.35);background:repeating-linear-gradient(45deg,#fff2f0,#fff2f0 8px,#ffe9e6 8px,#ffe9e6 16px);color:var(--error)}
+.bk.miss .bk-cover img{display:none}.bk.miss .bk-title{color:var(--error)}.bk.miss .bk-fmt{background:var(--error);color:#fff}
+.bk-miss-badge{align-self:flex-start;padding:.1rem .4rem;border-radius:.4rem;background:var(--error);color:#fff;font-size:.68rem;font-weight:700}
+.grid-empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--muted)}
+.grid-empty b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:.4rem}
+.load-more{display:flex;align-items:center;gap:.5rem;margin:1.5rem auto 0}.load-more svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.series-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.book{display:block;overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:#fff;transition:.25s}
+.book:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.book-cover{height:9.5rem;display:flex;flex-direction:column;justify-content:space-between;padding:1rem;color:#fff}
+.book-cover.c1{background:linear-gradient(135deg,#710b00,#f0563b)}.book-cover.c2{background:linear-gradient(135deg,#002627,#177e7a)}
+.book-cover.c3{background:linear-gradient(135deg,#006a66,#164e4f)}.book-cover.c4{background:linear-gradient(135deg,#490500,#c0392b)}
+.book-cover.c5{background:linear-gradient(135deg,#0f3d3e,#2e86ab)}.book-cover.c6{background:linear-gradient(135deg,#3a7d44,#f2b33d)}
+.book-cover.c7{background:linear-gradient(135deg,#8e5aa8,#d90368)}.book-cover.c8{background:linear-gradient(135deg,#f2b33d,#f0563b)}
+.series-name{font-size:1.05rem;font-weight:700;line-height:1.4}.series-en{font-size:.72rem;opacity:.85}
+.spine{display:grid;place-items:center;width:34px;height:34px;border-radius:.65rem;background:rgba(255,255,255,.2)}
+.spine svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.8}
+.book-body{padding:.9rem;color:var(--ink)}.book-body b{display:block;font-weight:700}.book-body small{display:block;color:var(--muted);line-height:1.6}
+.book-body .tag{display:inline-block;margin-top:.5rem;padding:.15rem .6rem;border-radius:999px;background:var(--tealSoft);color:var(--teal);font-size:.7rem;font-weight:700}
+.pub-search{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;margin-bottom:1rem;border-radius:.9rem;background:#fff;border:1px solid var(--line)}
+.pub-search svg{width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:2}.pub-search input{flex:1;min-width:0;border:0;background:transparent;outline:0}
+.pub-tree{display:flex;flex-direction:column;gap:.6rem;max-height:32rem;overflow-y:auto;padding-inline-end:.25rem}
+.tree-pub{border:1px solid var(--line);border-radius:.9rem;background:#fff;overflow:hidden}.tree-pub-head{display:flex;align-items:center;gap:.7rem;width:100%;padding:.8rem 1rem;border:0;background:transparent;text-align:start;color:var(--ink);font-weight:700}
+.tree-pub-head:hover{background:var(--paper)}.tree-badge{min-width:2.4rem;text-align:center;padding:.1rem .4rem;border-radius:999px;background:var(--tealSoft);color:var(--teal);font-size:.72rem;font-weight:700}
+.tree-chevron{width:18px;height:18px;margin-inline-start:auto;transition:transform .25s;stroke:currentColor;fill:none;stroke-width:2}.tree-pub.open .tree-chevron{transform:rotate(180deg)}
+.tree-pub-body{display:none;padding:0 1rem .8rem}.tree-pub.open .tree-pub-body{display:block}
+.tree-series{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.45rem .6rem;border-radius:.6rem;color:var(--ink);font-size:.84rem}
+.tree-series:hover{background:var(--paper);color:var(--teal)}.tree-series.sub{padding-inline-start:1.4rem;color:var(--muted);font-size:.78rem}
+.tree-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tree-count{flex:none;padding:.05rem .45rem;border-radius:999px;background:var(--paper);color:var(--muted);font-size:.7rem;font-weight:700}
+.tree-kids{border-inline-start:2px solid var(--line);margin-inline-start:.6rem;padding-inline-start:.2rem}.tree-empty{display:block;padding:.4rem .6rem;color:var(--muted);font-size:.78rem}
+.pub-empty{text-align:center;padding:2rem;color:var(--muted)}
+.author-tabs{display:flex;gap:.3rem;padding:.3rem;border:1px solid var(--line);border-radius:999px;background:#fff}
+.atab{cursor:pointer;padding:.45rem .9rem;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.82rem;font-weight:700}
+.atab.active{background:var(--ink);color:#fff}.author-panel{display:none}.author-panel.show{display:block}
+.author-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.75rem}
+.portrait{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.8rem .4rem;text-align:center;border:1px solid var(--line);border-radius:.9rem;background:#fff;transition:.25s}
+.portrait:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.portrait-img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--goldSoft)}
+.portrait b{font-size:.8rem;line-height:1.4}.portrait small{font-size:.7rem;color:var(--muted)}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem;text-align:start}
+.value-card{padding:1.1rem;border:1px solid var(--line);border-radius:1rem;background:#fff}.value-card h3{margin:.4rem 0;font-size:1rem}.value-card p{font-size:.86rem;color:var(--muted);margin:0}
+.faq-list{display:flex;flex-direction:column;gap:.6rem;max-width:760px;margin-inline:auto}
+.faq-item{border:1px solid var(--line);border-radius:.9rem;background:#fff;overflow:hidden}.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1rem;border:0;background:transparent;text-align:start;font-weight:700;color:var(--ink)}
+.faq-q svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s}.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1rem 1rem;color:var(--muted);font-size:.9rem}.faq-item.open .faq-a{display:block}
+.contribute-wrap{display:grid;grid-template-columns:1fr minmax(300px,420px);gap:1.5rem;align-items:center;padding:clamp(1.2rem,4vw,2.5rem);border-radius:1.4rem;background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff}
+.contribute-wrap h2{font-size:1.4rem}.contribute-wrap p{color:#cfe6e2;font-size:.9rem}
+.contribute-form{display:flex;flex-direction:column;gap:.6rem;padding:1.1rem;border-radius:1rem;background:#fff;color:var(--ink)}
+.contribute-form input,.contribute-form select,.contribute-form textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);outline:0;font-size:.88rem}
+.contribute-form input:focus-visible,.contribute-form select:focus-visible,.contribute-form textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.site-footer{padding:2.5rem 0;background:var(--paper);border-top:1px solid var(--line)}
+.footer-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.footer-links{display:flex;flex-wrap:wrap;gap:1rem;font-size:.87rem;font-weight:700}.footer-links a:hover{color:var(--teal)}
+.footer-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-top:1rem;color:var(--muted);font-size:.82rem}
+.badge-soft{padding:.2rem .65rem;border-radius:999px;background:var(--tealSoft);color:var(--teal);font-size:.75rem;font-weight:700}
+.badge-gold{padding:.2rem .65rem;border-radius:999px;background:var(--goldSoft);color:var(--ink);font-size:.75rem;font-weight:700}
+.book-view{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(0,38,39,.72);backdrop-filter:blur(5px)}
+.book-view.show{display:flex}.bv-panel{position:relative;width:min(56rem,100%);max-height:92vh;overflow:auto;padding:1.4rem;border-radius:1.5rem;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.bv-panel.swap{opacity:0;transform:translateY(8px)}.bv-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:1rem}
+.bv-nav{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.8rem;font-weight:700}
+.bv-nav:hover:not(:disabled){background:var(--tealSoft)}
+.bv-close{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff}.bv-close svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.bv-main{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:1.4rem;align-items:start}
+.bv-cover-box{aspect-ratio:3/4;border-radius:1rem;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}.bv-cover-box img{width:100%;height:100%;object-fit:contain;padding:.35rem}
+.bv-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}.bv-meta span{padding:.15rem .6rem;border-radius:999px;background:var(--tealSoft);color:var(--teal);font-size:.75rem;font-weight:700}
+.bv-crumb{color:var(--muted);font-size:.82rem}.bv-title{font-size:1.45rem;margin:.3rem 0 .8rem}
+.bv-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.9rem}.bv-facts div{padding:.6rem;border-radius:.7rem;background:var(--paper)}.bv-facts b{display:block;color:var(--muted);font-size:.72rem}.bv-facts span{font-size:.85rem;font-weight:700}
+.bv-actions{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}.bv-link{color:var(--teal);font-size:.83rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.miss-note{padding:.9rem 1rem;border:1px solid #e57373;border-radius:.8rem;background:var(--coralSoft);color:#a93226;font-size:.86rem;line-height:1.7}
+.bv-related{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}.bv-related-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+.toast{position:fixed;inset-inline-end:1.5rem;bottom:1.5rem;z-index:80;display:flex;align-items:center;gap:.5rem;max-width:min(420px,calc(100vw - 2rem));padding:.7rem 1.1rem;border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transform:translateY(1rem);transition:.3s}
+.toast.show{opacity:1;transform:translateY(0)}
+html.admin-mode body>header,html.admin-mode body>main,html.admin-mode body>footer,html.admin-mode #bookView,html.admin-mode #toast{display:none!important}
+html.admin-mode body{overflow:auto!important}
+#adminRoot{position:fixed;inset:0;z-index:100000;background:#f7faf8;overflow:auto}#adminRoot[hidden]{display:none!important}
+*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-thumb{background:#c9ded9;border-radius:99px}
+@media(max-width:1000px){.nav-links{display:none}.menu-btn{display:grid}.age-grid,.series-grid{grid-template-columns:repeat(2,1fr)}.topic-grid,.author-grid,.bv-related-grid{grid-template-columns:repeat(4,1fr)}.book-grid{grid-template-columns:repeat(3,1fr)}.contribute-wrap{grid-template-columns:1fr}}
+@media(max-width:700px){.container{width:min(100% - 1.2rem,1240px)}.header-actions .social-link{display:none}.stats,.step-strip{grid-template-columns:repeat(2,1fr)}.age-grid,.series-grid{grid-template-columns:1fr 1fr}.topic-grid,.author-grid{grid-template-columns:repeat(3,1fr)}.value-grid{grid-template-columns:1fr}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-main{grid-template-columns:1fr}.bv-cover-box{max-width:220px;margin-inline:auto}.bv-facts{grid-template-columns:1fr}.bv-related-grid{grid-template-columns:repeat(2,1fr)}.hero-search{flex-direction:column}.toolbar-row{align-items:flex-start}.filter-grid select{flex:1 1 140px}}
+@media(max-width:420px){.topic-grid,.author-grid{grid-template-columns:repeat(2,1fr)}.age-grid,.series-grid{grid-template-columns:1fr}.hero-search input{font-size:.92rem}.bk-body{padding:.45rem}.bk-title{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#home">تخطَّ إلى المحتوى الرئيسي</a>
+
+<header class="site-header" id="navbar">
+  <div class="container nav-shell">
+    <a class="brand" href="#home" onclick="resetToHome(event)" aria-label="مكتبة الأطفال والناشئة — الصفحة الرئيسية">
+      <img src="assets/brand/logo-128.png" alt="شعار مكتبة الأطفال والناشئة — ذات الرداء الأحمر مع عصفور" fetchpriority="high" />
+      <span><b data-site-key="brand">مكتبة الأطفال والناشئة</b><small>YOUNG LEARNERS LIBRARY</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="أقسام المكتبة">
+      <a href="#home">الرئيسية</a><a href="#series">السلاسل الذهبية</a><a href="#topics">الفئات والموضوعات</a><a href="#catalog">المكتبة والتحميل</a><a href="#publishers">دور النشر</a><a href="#authors">المؤلفون</a><a href="#contact">شارك كتاباً</a>
+    </nav>
+    <div class="header-actions">
+      <a class="social-link" href="mailto:you_per7@hotmail.com" aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></a>
+      <a class="social-link" href="https://www.facebook.com/groups/2423823921262679" target="_blank" rel="noopener" aria-label="مجموعة فيسبوك"><svg viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4.5v-7H15l.7-4H12.5V7.8c0-.7.5-1.3 1.2-1.3H16z"/></svg></a>
+      <a class="social-link" href="https://t.me/+ubpyFngt_oU4Mjg0" target="_blank" rel="noopener" aria-label="تيليجرام"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.9 6.8-1.7 8c-.1.6-.5.8-1 .5l-2.9-2.1-1.5 1.4c-.2.2-.4.3-.7.3l.3-4 7.2-6.5c.3-.3-.1-.4-.5-.2L8.9 12.6 5 11.4c-.8-.2-.8-.8.2-1.2l9-3.5c.8-.3 1.6.2 1.3 1.3z"/></svg></a>
+      <a class="social-link" href="https://www.youtube.com/@VintageChildrensbooks" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M22 12s0-3.4-.4-5a3 3 0 0 0-2.2-2.1C17.8 4.5 12 4.5 12 4.5s-5.8 0-7.4.4A3 3 0 0 0 2.4 7C2 8.6 2 12 2 12s0 3.4.4 5a3 3 0 0 0 2.2 2.1c1.6.4 7.4.4 7.4.4s5.8 0 7.4-.4a3 3 0 0 0 2.2-2.1c.4-1.6.4-5 .4-5z"/><path fill="#0f3d3e" d="m10.5 9.8 4.5 2.2-4.5 2.2z"/></svg></a>
+      <button class="menu-btn" id="hamburger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="container mobile-menu" id="mobileMenu">
+    <a href="#home">الرئيسية</a><a href="#series">السلاسل الذهبية</a><a href="#topics">الفئات والموضوعات</a><a href="#catalog">المكتبة والتحميل</a><a href="#publishers">دور النشر</a><a href="#authors">المؤلفون</a><a href="#about">عن المكتبة</a><a href="#faq">الأسئلة الشائعة</a><a href="#contact">شارك كتاباً</a>
+  </div>
+</header>
+
+<main id="home" tabindex="-1">
+  <div class="container extra-bar" id="siteExtra"></div>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-site-key="badge">مكتبة الأسرة والطفل • تحميل مباشر مجاني بصيغ PDF و CBR</span></span>
+      <h1 data-site-key="heroTitle">مكتبة الأطفال والناشئة</h1>
+      <p class="hero-lead" data-site-key="heroLead">أجمل القصص المصورة، السلاسل الكلاسيكية، والموسوعات المعرفية التي شكلت خيال الأجيال، متاحة للجميع بنقرة زر واحدة وبأعلى وضوح.</p>
+      <div class="hero-search">
+        <div class="hero-search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="bookSearch" type="text" autocomplete="off" placeholder="ابحث عن قصة، سلسلة، مؤلف، أو شخصية محبوبة (مثال: ليديبيرد، جول فيرن، كليلة ودمنة)..." aria-label="ابحث في الكتب والمؤلفين" />
+        </div>
+        <button class="btn btn-primary" type="button" onclick="triggerFilteredSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>بحث فوري</span></button>
+      </div>
+      <p class="hero-hint">اكتب اسم دار النشر أو الكتاب أو السلسلة أو المؤلف ثم اضغط <b>بحث فوري</b>؛ سيتم نقلك مباشرة إلى النتائج الظاهرة في الفهرس.</p>
+      <span class="sr-only" id="trustTitles"></span>
+      <div class="stats" aria-label="إحصاءات المكتبة">
+        <div class="stat"><b><span class="counter" data-target="0">—</span></b><small>عنواناً مفهرساً</small></div>
+        <div class="stat"><b><span class="counter" data-target="0">—</span></b><small>كتاباً جاهزاً للتحميل</small></div>
+        <div class="stat"><b><span class="counter" data-target="0">—</span></b><small>سلسلة مصنفة</small></div>
+        <div class="stat warn"><b><span class="counter" data-target="0">—</span></b><small>عنواناً بلا ملف (بالأحمر)</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="catalog">
+    <div class="container">
+      <div class="section-head"><div><h2>فهرس التحميل المباشر — <b id="catalogTotal">—</b> عنوان</h2><p>اضغط على أي كتاب لفتح صفحته والتحميل المجاني مباشرة. <span style="color:var(--error);font-weight:700">العناوين بالأحمر بلا ملف تحميل.</span></p></div></div>
+      <div class="card catalog-toolbar">
+        <div class="toolbar-row">
+          <div class="fmt-pills" aria-label="تصفية حسب الصيغة">
+            <button class="fmt-pill active" type="button" data-fmt="" onclick="filterCatalogFormat('')">جميع الكتب</button>
+            <button class="fmt-pill" type="button" data-fmt="pdf" onclick="filterCatalogFormat('pdf')">PDF فقط</button>
+            <button class="fmt-pill" type="button" data-fmt="cbr" onclick="filterCatalogFormat('cbr')">CBR مصور</button>
+            <button class="fmt-pill" type="button" data-fmt="miss" onclick="filterCatalogFormat('miss')">مفقودات مطلوب إثراؤها</button>
+          </div>
+          <button class="btn btn-ghost" type="button" id="clearFilters">مسح الفلاتر</button>
+        </div>
+        <div class="filter-grid">
+            <select id="pubFilter" aria-label="دار النشر"><option value="">كل دور النشر</option></select>
+            <select id="authorFilter" aria-label="المؤلف"><option value="">كل المؤلفين</option></select>
+            <select id="topicFilter" aria-label="الموضوع"><option value="">كل المواضيع</option></select>
+            <select id="fmtFilter" aria-label="صيغة الملف"><option value="">كل الصيغ</option><option value="pdf">PDF</option><option value="cbr">CBR</option><option value="cbz">CBZ</option><option value="miss">بلا ملف تحميل</option></select>
+            <select id="sortBy" aria-label="الترتيب"><option value="site">الترتيب الأصلي</option><option value="title">الاسم أبجدياً</option><option value="pub">الناشر ← الاسم</option></select>
+        </div>
+        <div class="status-row">
+          <span>وُجد <b id="bookCount">—</b> كتاب<span id="showingCount"></span></span>
+          <span class="active-filter" id="activeSer" hidden><span id="activeSerName"></span><button id="clearSer" type="button" aria-label="إزالة فلتر السلسلة">✕</button></span>
+          <span id="activeChips"></span>
+        </div>
+        <p class="sr-only" id="searchStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="book-grid" id="catalogGrid"></div>
+      <button class="btn btn-soft load-more" type="button" id="loadMore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>عرض المزيد من القصص والكتب</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="section" id="topics">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">تصفح ذكي وميسر</span><h2>اختر الفئة العمرية لطفلك</h2></div><p>محتوى تربوي وترفيهي منتقى بعناية لكل مرحلة نمو</p></div>
+      <div class="age-grid">
+        <button class="age-card" type="button" data-topic="حكايات ما قبل النوم"><span class="age-top"><span class="age-icon" aria-hidden="true">🌙</span><span class="age-badge">٣ - ٦ سنوات</span></span><span><span class="age-title">براعم الروضة</span><span class="age-desc">حكايات مصورة بألوان باهية، مفردات أولية، وحكايات قبل النوم الهادئة.</span></span><span class="age-cta">تصفح الحكايات<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button>
+        <button class="age-card" type="button" data-topic="سلاسل مميزة"><span class="age-top"><span class="age-icon" aria-hidden="true">📚</span><span class="age-badge">٧ - ١١ سنة</span></span><span><span class="age-title">الناشئة الصغار</span><span class="age-desc">سلاسل ليديبيرد، حكايات كامل الكيلاني، ومغامرات الحيوانات والعلوم المبسطة.</span></span><span class="age-cta">تصفح السلاسل<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button>
+        <button class="age-card" type="button" data-topic="روايات عالمية"><span class="age-top"><span class="age-icon" aria-hidden="true">🧭</span><span class="age-badge">١٢ - ١٦ سنة</span></span><span><span class="age-title">اليافعون والفتيان</span><span class="age-desc">الروايات العالمية المترجمة، المغامرون الخمسة، أرسين لوبين، والخيال العلمي.</span></span><span class="age-cta">تصفح الروايات<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button>
+        <button class="age-card" type="button" data-topic="علوم وتكنولوجيا"><span class="age-top"><span class="age-icon" aria-hidden="true">🔬</span><span class="age-badge">لكل الأعمار</span></span><span><span class="age-title">موسوعات ومجلات</span><span class="age-desc">أعداد مجلات ماجد وباسم وسمير، والموسوعات المعرفية المصورة بصيغة CBR.</span></span><span class="age-cta">تصفح الموسوعات<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button>
+      </div>
+      <div class="section-head" style="margin-top:2.5rem"><div><span class="eyebrow" style="color:var(--error)">الفهرس الموضوعي</span><h3>كل موضوعات المكتبة</h3></div><p>اضغط أي موضوع لتصفح كتبه في الفهرس</p></div>
+      <div class="topic-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="series">
+    <div class="container"><div class="section-head"><div><span class="eyebrow" style="color:var(--error)">مجموعات الزمن الجميل</span><h2>السلاسل التراثية الأكثر طلباً</h2></div></div><div class="series-grid" id="seriesGrid"></div></div>
+  </section>
+
+  <section class="section section-alt" id="publishers">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">من دار النشر إلى الكتاب</span><h2>تصفح حسب دار النشر ← السلسلة ← الكتاب</h2></div><span class="badge-soft"><span id="pubCount">0</span> دار نشر</span></div>
+      <label class="pub-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pubSearch" type="search" placeholder="ابحث عن دار نشر أو سلسلة…" aria-label="البحث في شجرة الناشرين" /></label>
+      <div class="pub-tree" id="pubTree"></div><p class="pub-empty" id="pubEmpty" hidden>لا توجد نتائج مطابقة — جرّب كلمة أخرى.</p>
+    </div>
+  </section>
+
+  <section class="section" id="authors">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">فهارس المؤلفين</span><h2>عمالقة الأدب للصغار</h2></div>
+        <div class="author-tabs" role="tablist" aria-label="نوع المؤلف">
+          <button class="atab active" id="tab-intl" type="button" role="tab" aria-selected="true" aria-controls="panel-intl" tabindex="0" data-tab="intl">أدباء عالميون <span id="countIntl">6</span></button>
+          <button class="atab" id="tab-arab" type="button" role="tab" aria-selected="false" aria-controls="panel-arab" tabindex="-1" data-tab="arab">أدباء عرب <span id="countArab">6</span></button>
+        </div>
+      </div>
+      <div class="author-panel show" id="panel-intl" role="tabpanel" aria-labelledby="tab-intl"><div class="author-grid" id="portraitsIntl"></div></div>
+      <div class="author-panel" id="panel-arab" role="tabpanel" aria-labelledby="tab-arab"><div class="author-grid" id="portraitsArab"></div></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="about">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">نحو جيلٍ قارئٍ ومبدع</span><h2>عن المكتبة</h2></div><p>تجمع هذه المكتبة أكثر من 15,000 عنوان من أدب الطفل والناشئة، مرتبة بوضوح لتأخذك من دار النشر إلى السلسلة ثم إلى الكتاب. العناوين بلا ملف تحميل تُعرض بالأحمر لتبقى ضمن الفهرس.</p></div>
+      <div class="value-grid">
+        <div class="value-card"><span class="badge-soft">بحث سهل</span><h3>اكتب ما تتذكره</h3><p>ابحث بالعنوان أو المؤلف أو السلسلة أو دار النشر — مع تجاهل الهمزات.</p></div>
+        <div class="value-card"><span class="badge-soft">تحميل مباشر</span><h3>بلا تسجيل</h3><p>كل كتاب له رابط تحميل خاص به بصيغة PDF أو CBR/CBZ.</p></div>
+        <div class="value-card"><span class="badge-gold">محتوى مجاني</span><h3>للأسرة كلها</h3><p>الكتب متاحة مجاناً ودون قيود، مع رابط لصفحتها الأصلية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq"><div class="container"><div class="section-head"><div><span class="eyebrow">كل ما تريد معرفته</span><h2>الأسئلة الشائعة</h2></div></div><div class="faq-list" id="faqList"></div></div></section>
+
+  <section class="section section-alt" id="contact">
+    <div class="container contribute-wrap">
+      <div><span class="badge-gold">مبادرة إثراء المحتوى</span><h2>هل لديك قصة نادرة أو رابط مفقود؟</h2><p>أرسل لنا الملف أو الرابط، خصوصاً للعناوين المميزة بالأحمر، لنضيفها إلى الفهرس فور مراجعتها.</p></div>
+      <form class="contribute-form" id="bookForm" novalidate>
+        <label class="sr-only" for="cfName">الاسم</label><input id="cfName" name="name" type="text" placeholder="الاسم *" required autocomplete="name" />
+        <label class="sr-only" for="cfEmail">البريد الإلكتروني</label><input id="cfEmail" name="email" type="email" placeholder="البريد الإلكتروني *" required autocomplete="email" />
+        <label class="sr-only" for="cfType">نوع المساهمة</label><select id="cfType" name="type"><option value="كتاب">إرسال كتاب</option><option value="رابط تحميل">رابط تحميل</option><option value="ملف مفقود">ملف مفقود</option><option value="اقتراح">اقتراح</option></select>
+        <label class="sr-only" for="cfMsg">تفاصيل المساهمة</label><textarea id="cfMsg" name="message" rows="3" placeholder="تفاصيل المساهمة أو رابط الملف *" required></textarea>
+        <button class="btn btn-primary" type="submit">إرسال المساهمة</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="#home" onclick="resetToHome(event)" aria-label="العودة للرئيسية"><img src="assets/brand/logo-256.png" alt="شعار المكتبة" loading="lazy" /><span><b>مكتبة الأطفال والناشئة</b><small>YOUNG LEARNERS LIBRARY</small><small data-site-key="footerNote">مكتبة رقمية مفتوحة ومجانية لأدب الطفل العربي</small></span></a>
+      <div><div class="footer-links"><a href="#topics">الفئات العمرية</a><a href="#catalog">فهرس التحميل</a><a href="#series">السلاسل</a><a href="mailto:you_per7@hotmail.com">تواصل معنا</a></div>
+        <div class="trust-row" style="justify-content:flex-end;margin-top:.5rem"><a class="social-link" href="mailto:you_per7@hotmail.com" aria-label="البريد"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></a><a class="social-link" href="https://www.facebook.com/groups/2423823921262679" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4.5v-7H15l.7-4H12.5V7.8c0-.7.5-1.3 1.2-1.3H16z"/></svg></a><a class="social-link" href="https://t.me/+ubpyFngt_oU4Mjg0" target="_blank" rel="noopener" aria-label="تيليجرام"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.9 6.8-1.7 8c-.1.6-.5.8-1 .5l-2.9-2.1-1.5 1.4c-.2.2-.4.3-.7.3l.3-4 7.2-6.5c.3-.3-.1-.4-.5-.2L8.9 12.6 5 11.4c-.8-.2-.8-.8.2-1.2l9-3.5c.8-.3 1.6.2 1.3 1.3z"/></svg></a><a class="social-link" href="https://www.youtube.com/@VintageChildrensbooks" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M22 12s0-3.4-.4-5a3 3 0 0 0-2.2-2.1C17.8 4.5 12 4.5 12 4.5s-5.8 0-7.4.4A3 3 0 0 0 2.4 7C2 8.6 2 12 2 12s0 3.4.4 5a3 3 0 0 0 2.2 2.1c1.6.4 7.4.4 7.4.4s5.8 0 7.4-.4a3 3 0 0 0 2.2-2.1c.4-1.6.4-5 .4-5z"/><path fill="#f2b33d" d="m10.5 9.8 4.5 2.2-4.5 2.2z"/></svg></a></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 مكتبة الأطفال والناشئة — صُنعت بكل حب لأسر العالم العربي.</p><div><span class="badge-soft">محتوى آمن للأطفال</span> <span class="badge-gold">تنزيل مجاني بلا قيود</span></div></div>
+  </div>
+</footer>
+
+<div class="book-view" id="bookView" role="dialog" aria-modal="true" aria-labelledby="bvTitle">
+  <div class="bv-panel" tabindex="-1">
+    <div class="bv-top">
+      <div style="display:flex;gap:.4rem"><button class="bv-nav" id="bvPrev" type="button">‹ السابق</button><button class="bv-nav" id="bvNext" type="button">التالي ›</button></div>
+      <button class="bv-close" id="backToCatalog" type="button" aria-label="إغلاق نافذة الكتاب"><svg viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+    </div>
+    <div class="bv-main">
+      <div class="bv-cover-box"><img id="bvCover" alt="غلاف الكتاب" src="" /></div>
+      <div>
+        <div class="bv-meta"><span id="bvFormat">PDF</span><span>تحميل مجاني مباشر</span></div>
+        <div class="bv-crumb"><span id="bvPublisher"></span><span id="bvSeries" hidden></span></div>
+        <h3 class="bv-title" id="bvTitle">—</h3>
+        <div class="bv-facts"><div><b>دار النشر</b><span id="bvPub2"></span></div><div><b>السلسلة</b><span id="bvSeries2">—</span></div><div><b>الاستضافة</b><span>رابط أصلي</span></div></div>
+        <a class="bv-link" id="bvCoverLink" href="#" target="_blank" rel="noopener" hidden>عرض الغلاف بحجم كبير ↗</a>
+      </div>
+    </div>
+    <div class="bv-actions"><a class="btn btn-primary" id="bvDownload" href="#" target="_blank" rel="noopener">تحميل الكتاب الآن</a><a class="bv-link" id="bvSource" href="#" target="_blank" rel="noopener">عرض صفحة الكتاب الأصلية ↗</a><button class="btn btn-ghost" type="button" onclick="closeBookModal()">إغلاق</button></div>
+    <div class="bv-related"><h3>كتب من نفس السلسلة أو الدار</h3><div class="bv-related-grid" id="bvRelated"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="adminRoot" hidden></div>
+
+<script src="catalog.js"></script>
+<script src="covers.js"></script>
+<script>
+(async function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const txt = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 300);
+  const safeHttp = u => { const s = String(u == null ? '' : u).trim(); return /^https:\/\/[^\s]+\.[^\s]+/i.test(s) ? s : ''; };
+  const safeWeb = u => { const s = String(u == null ? '' : u).trim(); return /^https?:\/\/[^\s]+/i.test(s) ? s.replace(/^http:\/\//i,'https://') : ''; };
+  const normQ = s => String(s ?? '').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[-_/\\.]+/g,' ').replace(/\s+/g,' ').trim();
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── دمج تحديثات لوحة الإدارة قبل بناء الواجهة ── */
+  async function loadSourceUpdates() {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2500);
+    let payload = null;
+    try {
+      const res = await fetch('updates.json', { cache: 'no-store', signal: ctrl.signal });
+      if (res.ok) payload = await res.json();
+    } catch (e) { /* التحديثات اختيارية */ }
+    finally { clearTimeout(timer); }
+    if (!payload || typeof payload !== 'object' || !window.CATALOG) return;
+    try {
+      const cat = window.CATALOG;
+      if (!window.CATALOG_RAW) window.CATALOG_RAW = JSON.parse(JSON.stringify(cat));
+      cat.books = Array.isArray(cat.books) ? cat.books : [];
+      const st = window.SITE_STRUCTURE || (window.SITE_STRUCTURE = []);
+      const origSeries = (cat.stats && cat.stats.series) || 0;
+      const newSeries = new Set();
+      let changed = false;
+
+      const del = Array.isArray(payload.delete) ? payload.delete.map(Number).filter(Number.isFinite) : [];
+      if (del.length) {
+        const set = new Set(del), before = cat.books.length;
+        cat.books = cat.books.filter(b => !set.has(+b.id));
+        changed = changed || cat.books.length !== before;
+      }
+
+      const knownSeries = new Set();
+      st.forEach(x => (x && x.s || []).forEach(s => knownSeries.add(s)));
+      cat.books.forEach(b => { if (b.ser) knownSeries.add(b.ser); });
+      function ensureStructure(pub, ser) {
+        if (!pub) return;
+        let entry = st.find(x => x && x.p === pub);
+        if (!entry) { entry = { p: pub, s: [] }; st.push(entry); }
+        if (ser) {
+          entry.s = entry.s || [];
+          if (!entry.s.includes(ser)) entry.s.push(ser);
+          if (!knownSeries.has(ser)) { knownSeries.add(ser); newSeries.add(ser); }
+        }
+      }
+
+      const edits = payload.edit && typeof payload.edit === 'object' ? payload.edit : {};
+      Object.keys(edits).forEach(id => {
+        const b = cat.books.find(x => +x.id === +id);
+        const e = edits[id];
+        if (!b || !e || typeof e !== 'object') return;
+        ['t','pub','ser','f','au'].forEach(k => { if (e[k] !== undefined) b[k] = txt(e[k], 300); });
+        if (e.d !== undefined) b.d = safeHttp(e.d);
+        if (e.src !== undefined) b.src = safeWeb(e.src);
+        if (Array.isArray(e.tp)) b.tp = e.tp.map(Number).filter(n => Number.isInteger(n) && n >= 0).slice(0, 12);
+        b.miss = e.miss !== undefined ? !!e.miss : !b.d;
+        changed = true; ensureStructure(b.pub, b.ser);
+      });
+
+      const seen = Object.create(null);
+      const keyOf = b => [b.t, b.pub, b.ser].join('|');
+      cat.books.forEach(b => { seen[keyOf(b)] = true; });
+      let maxId = cat.books.reduce((m,b) => Math.max(m, +b.id || 0), 0);
+      const list = Array.isArray(payload.books) ? payload.books : [];
+      list.forEach(u => {
+        if (!u || typeof u !== 'object') return;
+        const title = txt(u.t, 300);
+        if (!title) return;
+        const book = {
+          id: +u.id || 0, t: title, pub: txt(u.pub || 'متنوعة', 160), ser: txt(u.ser, 200),
+          f: txt(u.f || '—', 24), c: '', d: safeHttp(u.d || u.link), au: txt(u.au, 160),
+          tp: Array.isArray(u.tp) ? u.tp.map(Number).filter(Number.isInteger).slice(0,12) : [],
+          src: safeWeb(u.src), miss: u.miss !== undefined ? !!u.miss : !safeHttp(u.d || u.link)
+        };
+        if (seen[keyOf(book)]) return;
+        if (!book.id || cat.books.some(x => +x.id === book.id)) book.id = ++maxId;
+        else maxId = Math.max(maxId, book.id);
+        cat.books.push(book); seen[keyOf(book)] = true; changed = true; ensureStructure(book.pub, book.ser);
+      });
+
+      if (!window.COVERS_RAW) window.COVERS_RAW = JSON.parse(JSON.stringify(window.COVERS || {}));
+      const covers = payload.covers && typeof payload.covers === 'object' ? payload.covers : {};
+      Object.keys(covers).forEach(id => {
+        window.COVERS = window.COVERS || (window.COVERS = {});
+        const url = safeHttp(covers[id]);
+        if (url) window.COVERS[id] = url; else delete window.COVERS[id];
+        changed = true;
+      });
+
+      function applySiteUpdates(site) {
+        const extra = $('siteExtra');
+        if (!extra || !site || typeof site !== 'object') return;
+        extra.textContent = '';
+        const texts = site.text || {};
+        Object.keys(texts).forEach(k => {
+          if (!/^(brand|badge|heroTitle|heroLead|footerNote)$/.test(k)) return;
+          const el = document.querySelector('[data-site-key="' + k + '"]'), v = txt(texts[k], 300);
+          if (el && v) el.textContent = v;
+        });
+        const ann = site.announcement || {};
+        if (ann.enabled) {
+          const bar = document.createElement('div'); bar.className = 'site-announce';
+          const msg = document.createElement('span'); msg.textContent = txt(ann.text, 300); bar.appendChild(msg);
+          const href = safeWeb(ann.href), label = txt(ann.linkLabel, 60);
+          if (href && label) { const a = document.createElement('a'); a.href = href; a.textContent = label; a.target = '_blank'; a.rel = 'noopener noreferrer'; bar.appendChild(a); }
+          if (bar.textContent.trim()) extra.appendChild(bar);
+        }
+        const note = site.notice || {};
+        if (note.enabled) {
+          const card = document.createElement('div'); card.className = 'site-notice';
+          const title = txt(note.title, 120), body = txt(note.body, 600);
+          if (title) { const b = document.createElement('b'); b.textContent = title; card.appendChild(b); }
+          if (body) { const p = document.createElement('p'); p.textContent = body; card.appendChild(p); }
+          if (card.textContent.trim()) extra.appendChild(card);
+        }
+        const links = Array.isArray(site.quickLinks) ? site.quickLinks.slice(0,12) : [];
+        const valid = links.map(x => ({ label: txt(x && x.label, 60), href: safeWeb(x && x.href) })).filter(x => x.label && x.href);
+        if (valid.length) {
+          const row = document.createElement('div'); row.className = 'site-quick';
+          const lab = document.createElement('span'); lab.textContent = 'روابط سريعة:'; row.appendChild(lab);
+          valid.forEach(x => { const a = document.createElement('a'); a.href = x.href; a.textContent = x.label; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.appendChild(a); });
+          extra.appendChild(row);
+        }
+      }
+      applySiteUpdates(payload.site);
+
+      if (changed) {
+        cat.stats = cat.stats || {};
+        cat.stats.total = cat.books.length;
+        cat.stats.missing = cat.books.filter(b => b.miss).length;
+        cat.stats.publishers = new Set(cat.books.map(b => b.pub).filter(Boolean)).size;
+        cat.stats.series = origSeries + newSeries.size;
+      }
+    } catch (e) { /* التحديثات اختيارية */ }
+  }
+  /* عناصر مؤقتة حتى اكتمال تحميل التحديثات دون أخطاء عند نقر مبكر */
+  window.triggerFilteredSearch = window.filterCatalogFormat = window.filterByTopic =
+    window.resetToHome = window.closeBookModal = function () {};
+  await loadSourceUpdates();
+
+  const BOOKS = (window.CATALOG && window.CATALOG.books) || [];
+  const toast = $('toast');
+  const showToast = msg => { toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3800); };
+
+  /* ── الترويسة وال عدّادات ── */
+  const navbar = $('navbar');
+  let scrollQueued = false;
+  window.addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => { navbar.classList.toggle('scrolled', window.scrollY > 40); scrollQueued = false; });
+  }, { passive: true });
+  const burger = $('hamburger'), mobileMenu = $('mobileMenu');
+  burger.addEventListener('click', () => { const open = mobileMenu.classList.toggle('open'); burger.setAttribute('aria-expanded', open); });
+  mobileMenu.addEventListener('click', e => { if (e.target.tagName === 'A') mobileMenu.classList.remove('open'); });
+
+  const sections = ['home','topics','catalog','series','publishers','authors','about','faq'].map($);
+  const navLinks = document.querySelectorAll('#navLinks a');
+  function spy() {
+    let current = 'home';
+    sections.forEach(s => { if (s && s.getBoundingClientRect().top <= 130) current = s.id; });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  window.addEventListener('scroll', () => { if (!scrollQueued) requestAnimationFrame(spy); }, { passive: true }); spy();
+
+  const counters = document.querySelectorAll('.counter');
+  const fmtNum = n => n.toLocaleString('en-US');
+  const setCounter = (i, n) => {
+    const el = counters[i]; if (!el) return;
+    el.dataset.target = n;
+    if (reduceMotion) el.textContent = fmtNum(n);
+  };
+  if (!reduceMotion) {
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target, target = +el.dataset.target, t0 = performance.now();
+        const tick = now => {
+          const p = Math.min((now - t0) / 1400, 1), ease = 1 - Math.pow(2, -8 * p);
+          el.textContent = fmtNum(Math.round(target * (p === 1 ? 1 : ease)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick); obs.unobserve(el);
+      });
+    }, { threshold: .6 });
+    counters.forEach(c => io.observe(c));
+    setTimeout(() => counters.forEach(c => { if (c.textContent.trim() === '—') c.textContent = fmtNum(+c.dataset.target); }), 2200);
+  }
+
+  /* ── أغلفة محلية مُشتقة من العنوان والدار ── */
+  const COVER_BASE = '';
+  window.COVER_BASE = COVER_BASE;
+  const PALETTES = [['#0f3d3e','#f2b33d'],['#cf4029','#ffd9a0'],['#2e86ab','#ffe08a'],['#177e7a','#ffd166'],['#8e5aa8','#ffd166'],['#3a7d44','#fdf3c4']];
+  const hashStr = s => { let h = 0; for (let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i))|0; return Math.abs(h); };
+  function makeCover(pub, title) {
+    const [bg, accent] = PALETTES[hashStr(String(pub || 'مكتبة') + String(title || '')) % PALETTES.length];
+    const short = String(pub || 'المكتبة').replace(/^(دار|مكتبة|مؤسسة|شركة|منشورات|مركز)\s*/,'').slice(0,30);
+    const first = String(title || 'كتاب').trim().slice(0,1);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 216"><rect width="160" height="216" rx="10" fill="' + bg + '"/><rect x="10" y="10" width="140" height="196" rx="7" fill="none" stroke="' + accent + '" stroke-width="2.5" opacity=".85"/><circle cx="80" cy="82" r="36" fill="none" stroke="' + accent + '" stroke-width="3" opacity=".75"/><text x="80" y="96" text-anchor="middle" font-size="46" fill="' + accent + '" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-weight="700">' + esc(first) + '</text><text x="80" y="165" text-anchor="middle" font-size="11" fill="' + accent + '" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-weight="600">' + esc(short) + '</text></svg>';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+  const NO_COVER = makeCover('المكتبة','كتاب');
+  function coverSrc(b) {
+    const v = b && window.COVERS && window.COVERS[b.id];
+    const url = safeHttp(v);
+    return url || makeCover(b && b.pub, b && b.t);
+  }
+  function fallbackCover(img) {
+    const card = img.closest && img.closest('.bk');
+    const id = card ? +String(card.getAttribute('href') || '').split('/').pop() : (currentBook && currentBook.id);
+    const b = BOOKS.find(x => x.id === id);
+    img.onerror = null; img.src = makeCover(b && b.pub, b && b.t);
+  }
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (img && img.tagName === 'IMG' && (img.id === 'bvCover' || img.closest('.bk-cover'))) fallbackCover(img);
+  }, true);
+
+  /* ── السلاسل والموضوعات والمؤلفون ── */
+  const SERIES = [
+    {name:'كتب ليديبيرد',en:'Ladybird Books',desc:'القصص والتاريخ والعلوم للناشئة',tag:'الأكثر تحميلاً',cls:'c1',q:'ليديبيرد'},
+    {name:'كتب الفراشة',en:'Butterfly Books',desc:'حكايات شعبية وعلمية مشوقة',tag:'كلاسيكيات',cls:'c5',q:'الفراشة'},
+    {name:'دنيا الأطفال',en:'Donia Children',desc:'سلاسل عربية أصيلة للصغار',tag:'عربي 100%',cls:'c6',pub:'دنيا الأطفال'},
+    {name:'سكولاستيك',en:'Scholastic',desc:'من المغامرات إلى الخيال',tag:'عالمي',cls:'c2',pub:'سكولاستيك'},
+    {name:'مكتبة لبنان ناشرون',en:'Lebanon Publishers',desc:'أوسع موسوعات الأطفال العربية',tag:'دار رائدة',cls:'c3',pub:'مكتبة لبنان ناشرون'},
+    {name:'مكتبة العبيكان',en:'Obeikan',desc:'موسوعات علمية وتربوية',tag:'علمي',cls:'c4',pub:'مكتبة العبيكان'},
+    {name:'دار الفكر اللبناني',en:'Dar Al-Fikr',desc:'العباقرة والعلماء الصغار',tag:'علمي',cls:'c7',pub:'دار الفكر اللبناني'},
+    {name:'هاشيت أنطوان',en:'Hachette Antoine',desc:'إصدارات عالمية للأطفال',tag:'فرنسي',cls:'c8',pub:'هاشيت أنطوان'}
+  ];
+  const bookIcon = '<svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg>';
+  $('seriesGrid').innerHTML = SERIES.map(s => '<a class="book" href="' + (s.q ? '#/catalog?q=' + encodeURIComponent(s.q) : '#/catalog?pub=' + encodeURIComponent(s.pub)) + '"><div class="book-cover ' + s.cls + '"><div><div class="series-name">' + esc(s.name) + '</div><div class="series-en">' + esc(s.en) + '</div></div><div class="spine">' + bookIcon + '</div></div><div class="book-body"><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small><span class="tag">' + esc(s.tag) + '</span></div></a>').join('');
+
+  const TOPIC_NAMES = (window.CATALOG && window.CATALOG.stats && window.CATALOG.stats.topicRules) || [];
+  const topicBookCount = {};
+  BOOKS.forEach(b => (b.tp || []).forEach(i => { if (TOPIC_NAMES[i]) topicBookCount[TOPIC_NAMES[i]] = (topicBookCount[TOPIC_NAMES[i]] || 0) + 1; }));
+  const TOPICS = [
+    ['سير الأعلام','Great Figures','topic_1'],['اسلاميات','Islamic Studies','topic_2'],['سلاسل مميزة','Key Series','topic_3'],
+    ['روايات عالمية','World Novels','topic_4'],['عالم الحيوانات','Animals','topic_5'],['علوم وتكنولوجيا','Science & Tech','topic_6'],
+    ['البيئة والحياة','Environment','topic_7'],['حكايات سحرية','Magic Tales','topic_8'],['التاريخ والجغرافيا','History','topic_9'],
+    ['آداب وسلوكيات','Manners','topic_10'],['حكايات ما قبل النوم','Bedtime','topic_11'],['فنون و رياضات','Arts & Sports','topic_12']
+  ];
+  $('catGrid').innerHTML = TOPICS.map(t => '<a class="cat" href="#/catalog?topic=' + encodeURIComponent(t[0]) + '"><img class="cat-icon-real" src="assets/brand/' + t[2] + '.png" alt="" loading="lazy" /><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small><span class="topic-count">' + (topicBookCount[t[0]] || 0).toLocaleString('en-US') + '</span></a>').join('');
+
+  const AUTHORS_INTL = [['جول فيرن','Jules Verne','verne'],['وليام شكسبير','Shakespeare','shakespeare'],['فيكتور هوغو','Victor Hugo','hugo'],['شارلوت برونتي','Charlotte Brontë','bronte'],['تشارلز ديكنز','Charles Dickens','dickens'],['ألكسندر دوما','Alexandre Dumas','dumas']];
+  const AUTHORS_ARAB = [['كامل كيلاني','Kamel Kilani','kilani'],['يعقوب الشاروني','Al-Sharouni','sharouni'],['روضة الفرخ الهدهد','Rawda Al-Farakh','hudhhod'],['ألبير مطلق','Albert Motlaq','moutlaq'],['محمد عطية الأبراشي','Al-Abrashi','abrashi'],['لينا كيلاني','Lina Kilani','lina']];
+  const portraits = (list, id) => { $(id).innerHTML = list.map(a => '<a class="portrait" href="#/catalog?q=' + encodeURIComponent(a[0]) + '"><img class="portrait-img" src="assets/brand/' + a[2] + '.png" alt="" loading="lazy" /><b>' + esc(a[0]) + '</b><small>' + esc(a[1]) + '</small></a>').join(''); };
+  portraits(AUTHORS_INTL,'portraitsIntl'); portraits(AUTHORS_ARAB,'portraitsArab');
+  $('countIntl').textContent = AUTHORS_INTL.length; $('countArab').textContent = AUTHORS_ARAB.length;
+  const tabs = Array.from(document.querySelectorAll('.atab'));
+  function activateAuthorTab(btn, moveFocus) {
+    tabs.forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    $('panel-intl').classList.toggle('show', btn.dataset.tab === 'intl');
+    $('panel-arab').classList.toggle('show', btn.dataset.tab === 'arab');
+    if (moveFocus) btn.focus();
+  }
+  tabs.forEach((btn, i) => {
+    btn.addEventListener('click', () => activateAuthorTab(btn));
+    btn.addEventListener('keydown', e => {
+      const dir = e.key === 'ArrowRight' ? -1 : e.key === 'ArrowLeft' ? 1 : 0;
+      if (!dir && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + dir + tabs.length) % tabs.length;
+      activateAuthorTab(tabs[next], true);
+    });
+  });
+
+  /* ── شجرة دور النشر ── */
+  const escT = esc;
+  const TREE = (() => {
+    const m = new Map();
+    BOOKS.forEach(b => {
+      const pub = b.pub || 'عام';
+      if (!m.has(pub)) m.set(pub, { name: pub, count: 0, series: new Map() });
+      const P = m.get(pub); P.count++;
+      const parts = String(b.ser || '').split(' › '), top = (parts[0] || 'قسم عام').trim() || 'قسم عام', sub = parts.slice(1).join(' › ').trim();
+      if (!P.series.has(top)) P.series.set(top, { name: top, count: 0, children: new Map() });
+      const T = P.series.get(top); T.count++;
+      if (sub) { if (!T.children.has(sub)) T.children.set(sub, { name: sub, count: 0 }); T.children.get(sub).count++; }
+    });
+    (window.SITE_STRUCTURE || []).forEach(x => {
+      const pub = x && x.p || 'عام';
+      if (!m.has(pub)) m.set(pub, { name: pub, count: 0, series: new Map() });
+      const P = m.get(pub);
+      (x.s || []).forEach(full => {
+        const parts = String(full || '').split(' › ').map(v => v.trim()).filter(Boolean);
+        if (!parts.length) return;
+        const top = parts[0], sub = parts.slice(1).join(' › ');
+        if (!P.series.has(top)) P.series.set(top, { name: top, count: 0, children: new Map() });
+        if (sub && !P.series.get(top).children.has(sub)) P.series.get(top).children.set(sub, { name: sub, count: 0 });
+      });
+    });
+    return Array.from(m.values()).sort((a,b) => b.count - a.count || a.name.localeCompare(b.name,'ar'));
+  })();
+  const normP = s => normQ(s);
+  const pubTreeEl = $('pubTree'), pubEmpty = $('pubEmpty');
+  function renderTree(filter) {
+    const q = normP(filter || '');
+    let hits = 0;
+    pubTreeEl.innerHTML = TREE.map(p => {
+      const seriesHtml = Array.from(p.series.values()).sort((a,b) => b.count - a.count).map(s => {
+        const kids = s.children.size ? Array.from(s.children.values()).sort((a,b) => b.count - a.count).map(c => '<a class="tree-series sub" href="#/catalog?pub=' + encodeURIComponent(p.name) + '&ser=' + encodeURIComponent(s.name + ' › ' + c.name) + '"><span class="tree-name">' + escT(c.name) + '</span><span class="tree-count">' + c.count + '</span></a>').join('') : '';
+        return '<div><a class="tree-series" href="#/catalog?pub=' + encodeURIComponent(p.name) + '&ser=' + encodeURIComponent(s.name) + '"><span class="tree-name">' + escT(s.name) + '</span><span class="tree-count">' + s.count + '</span></a><div class="tree-kids">' + kids + '</div></div>';
+      }).join('');
+      const matchPub = !q || normP(p.name).includes(q);
+      const matchSeries = q && Array.from(p.series.values()).some(s => normP(s.name).includes(q) || Array.from(s.children.values()).some(c => normP(c.name).includes(q)));
+      const visible = matchPub || !!matchSeries;
+      if (visible) hits++;
+      return '<div class="tree-pub' + (matchSeries ? ' open' : '') + '"' + (visible ? '' : ' hidden') + '><button class="tree-pub-head" type="button" aria-expanded="' + (matchSeries ? 'true' : 'false') + '"><span class="tree-badge">' + p.count + '</span><span class="tree-name">' + escT(p.name) + '</span><svg class="tree-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="tree-pub-body">' + (seriesHtml || '<span class="tree-empty">كتب غير مصنفة ضمن سلسلة</span>') + '</div></div>';
+    }).join('');
+    $('pubCount').textContent = hits; pubEmpty.hidden = hits > 0;
+  }
+  let treeRendered = false;
+  function ensureTree() { if (treeRendered) return; renderTree($('pubSearch').value); treeRendered = true; }
+  $('pubCount').textContent = TREE.length;
+  const pubSection = $('publishers');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries, o) => { if (entries.some(e => e.isIntersecting)) { ensureTree(); o.disconnect(); } }, { rootMargin: '300px' });
+    obs.observe(pubSection);
+  }
+  let treeTimer;
+  $('pubSearch').addEventListener('input', e => { ensureTree(); clearTimeout(treeTimer); treeTimer = setTimeout(() => renderTree(e.target.value), 150); });
+  pubTreeEl.addEventListener('click', e => {
+    const head = e.target.closest('.tree-pub-head'); if (!head) return;
+    const parent = head.closest('.tree-pub');
+    head.setAttribute('aria-expanded', parent.classList.toggle('open'));
+  });
+
+  /* ── الأسئلة الشائعة ── */
+  const FAQ = [
+    ['هل المكتبة مجانية فعلاً؟','نعم؛ جميع الكتب متاحة للتحميل مجاناً دون تسجيل أو اشتراك.'],
+    ['ما صيغ الكتب؟','PDF و CBR/CBZ. اضغط أي كتاب لعرض زر التحميل مباشرة.'],
+    ['كيف أجد كتاباً بسرعة؟','ابدأ من عمر طفلك، أو اكتب اسم الكتاب/المؤلف/السلسلة في البحث، ثم استخدم الفلاتر إن لزم.'],
+    ['ماذا تعني البطاقات الحمراء؟','عنوان معروف في الفهرس لكن رابط ملف التحميل غير متوفر حالياً.'],
+    ['كيف أساهم بكتاب؟','أرسل الرابط عبر نموذج «شارك كتاباً» أو البريد you_per7@hotmail.com.'],
+    ['هل يمكن الاستخدام دون إنترنت؟','يمكن تنزيل الكتب مسبقاً على الجهاز وقراءتها لاحقاً دون اتصال.']
+  ];
+  $('faqList').innerHTML = FAQ.map((f,i) => '<div class="faq-item' + (i === 0 ? ' open' : '') + '"><button class="faq-q" type="button" aria-expanded="' + (i === 0) + '">' + esc(f[0]) + '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>' + esc(f[1]) + '</p></div></div>').join('');
+  document.querySelectorAll('.faq-q').forEach(btn => btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item'), open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }));
+
+  /* ── نموذج المساهمة ── */
+  $('bookForm').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target;
+    if (!f.checkValidity()) { showToast('يرجى تعبئة الحقول المطلوبة'); f.reportValidity(); return; }
+    const subject = encodeURIComponent('مساهمة للمكتبة: ' + f.type.value);
+    const body = encodeURIComponent('الاسم: ' + f.name.value + '\nالبريد: ' + f.email.value + '\nالنوع: ' + f.type.value + '\n\n' + f.message.value);
+    window.location.href = 'mailto:you_per7@hotmail.com?subject=' + subject + '&body=' + body;
+    showToast('شكراً لك! سيُفتح بريدك لإتمام الإرسال'); f.reset();
+  });
+
+  /* ── الفهرس: البحث والفلاتر والعرض ── */
+  const TOPIC_FILTER_NAMES = TOPIC_NAMES;
+  const topicSelect = $('topicFilter');
+  const topicCounts = new Array(TOPIC_FILTER_NAMES.length).fill(0);
+  BOOKS.forEach(b => (b.tp || []).forEach(i => { if (topicCounts[i] != null) topicCounts[i]++; }));
+  topicSelect.innerHTML = '<option value="">كل المواضيع</option>' + TOPIC_FILTER_NAMES.map((n,i) => '<option value="' + esc(n) + '">' + esc(n) + ' (' + topicCounts[i] + ')</option>').join('');
+  const authorCountMap = {};
+  BOOKS.forEach(b => { if (b.au) authorCountMap[b.au] = (authorCountMap[b.au] || 0) + 1; });
+  const authorList = Object.entries(authorCountMap).sort((a,b) => a[0].localeCompare(b[0],'ar'));
+  $('authorFilter').innerHTML = '<option value="">كل المؤلفين (' + authorList.length + ')</option>' + authorList.map(([n,c]) => '<option value="' + esc(n) + '">' + esc(n) + ' (' + c + ')</option>').join('');
+  const pubCountMap = {};
+  BOOKS.forEach(b => { if (b.pub) pubCountMap[b.pub] = (pubCountMap[b.pub] || 0) + 1; });
+  (window.SITE_STRUCTURE || []).forEach(x => { if (x && x.p && !(x.p in pubCountMap)) pubCountMap[x.p] = 0; });
+  const pubList = Object.entries(pubCountMap).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0],'ar'));
+  $('pubFilter').innerHTML = '<option value="">كل دور النشر (' + pubList.length + ')</option>' + pubList.map(([n,c]) => '<option value="' + esc(n) + '">' + esc(n) + ' (' + c + ')</option>').join('');
+
+  let HAY = null;
+  const haystack = () => (HAY || (HAY = BOOKS.map(b => normQ(b.t + ' ' + b.pub + ' ' + b.ser + ' ' + (b.au || '') + ' ' + String(b.src || '').replace(/[-/]+/g,' ')))));
+  const state = { q:'', pub:'', fmt:'', sort:'site', topic:'', ser:'', author:'', shown:0 };
+  const PAGE = 36;
+  let filtered = [];
+  const grid = $('catalogGrid');
+  const activeSer = $('activeSer'), activeSerName = $('activeSerName');
+  let hashReady = false;
+
+  function sourceHref(src) {
+    const s = String(src || '').trim();
+    if (/^https?:\/\//i.test(s)) return s.replace(/^http:\/\//i,'https://');
+    if (s.startsWith('//')) return 'https:' + s;
+    if (!s) return '';
+    return 'https://sites.google.com' + encodeURI(s.startsWith('/') ? s : '/' + s);
+  }
+  function bookUrl(b) { const d = safeHttp(b && b.d); return b && !b.miss && d ? d : ''; }
+
+  function chip(label, key) {
+    return '<span class="active-filter">' + esc(label) + '<button type="button" data-clear="' + key + '" aria-label="إزالة ' + esc(key) + '">✕</button></span>';
+  }
+  function applyFilters() {
+    const q = normQ(state.q);
+    filtered = BOOKS.filter((b,i) => {
+      if (state.pub && b.pub !== state.pub) return false;
+      if (state.fmt === 'miss') { if (!b.miss) return false; }
+      else if (state.fmt && b.f !== state.fmt) return false;
+      if (state.topic) { const ti = TOPIC_FILTER_NAMES.indexOf(state.topic); if (ti >= 0 && !(b.tp || []).includes(ti)) return false; }
+      if (state.ser) { const s = b.ser || ''; if (s !== state.ser && !s.startsWith(state.ser + ' › ')) return false; }
+      if (state.author && b.au !== state.author) return false;
+      if (q && !haystack()[i].includes(q)) return false;
+      return true;
+    });
+    if (state.sort === 'title') filtered.sort((a,b) => String(a.t).localeCompare(String(b.t),'ar'));
+    else if (state.sort === 'pub') filtered.sort((a,b) => (String(a.pub) + String(a.t)).localeCompare(String(b.pub) + String(b.t),'ar'));
+    state.shown = 0;
+    activeSer.hidden = !state.ser; if (state.ser) activeSerName.textContent = state.ser;
+    const chips = [];
+    if (state.q) chips.push(chip('بحث: ' + state.q, 'q'));
+    if (state.pub) chips.push(chip(state.pub, 'pub'));
+    if (state.topic) chips.push(chip(state.topic, 'topic'));
+    if (state.ser) chips.push(chip(state.ser, 'ser'));
+    if (state.author) chips.push(chip(state.author, 'author'));
+    if (state.fmt) chips.push(chip(state.fmt === 'miss' ? 'بانتظار ملف' : state.fmt, 'fmt'));
+    $('activeChips').innerHTML = chips.join('');
+    renderGrid(); syncHash();
+  }
+
+  function cardHTML(b) {
+    const missing = !!b.miss || !bookUrl(b);
+    const url = coverSrc(b);
+    return '<a class="bk' + (missing ? ' miss' : '') + '" href="#/book/' + b.id + '" aria-label="كتاب: ' + esc(b.t) + '"><div class="bk-cover"><span class="bk-fmt">' + (missing ? 'مفقود' : esc(b.f)) + '</span><img src="' + esc(url) + '" alt="غلاف ' + esc(b.t) + '" loading="lazy" /></div><div class="bk-body"><span class="bk-title">' + esc(b.t) + '</span><span class="bk-pub">' + esc(b.pub) + (b.ser ? ' › ' + esc(String(b.ser).split(' › ')[0]) : '') + '</span>' + (missing ? '<span class="bk-miss-badge">لا يوجد ملف تحميل</span>' : '') + '</div></a>';
+  }
+  function renderGrid() {
+    const total = filtered.length, next = Math.min(state.shown + PAGE, total), frag = [];
+    $('bookCount').textContent = total.toLocaleString('en-US');
+    for (let i = state.shown; i < next; i++) frag.push(cardHTML(filtered[i]));
+    if (state.shown === 0) grid.innerHTML = frag.join(''); else grid.insertAdjacentHTML('beforeend', frag.join(''));
+    state.shown = next;
+    $('showingCount').textContent = total ? ' — تُعرض ' + state.shown.toLocaleString('en-US') : '';
+    $('loadMore').hidden = state.shown >= total;
+    $('searchStatus').textContent = 'وُجد ' + total + ' كتاب، تُعرض ' + state.shown;
+    if (!total) grid.innerHTML = '<div class="grid-empty"><b>ما وجدنا كتاباً بهذا الاسم</b><span>جرّب كلمة أخرى أو امسح الفلاتر.</span><br><button class="btn btn-soft" type="button" data-clear="all" style="margin-top:1rem">مسح كل الفلاتر</button></div>';
+  }
+  /* ── أحداث الفهرس ── */
+  let debounceTimer;
+  $('bookSearch').addEventListener('input', e => { state.q = e.target.value.trim(); clearTimeout(debounceTimer); debounceTimer = setTimeout(applyFilters, 120); });
+  $('bookSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(debounceTimer); triggerFilteredSearch(); } });
+  ['pubFilter','topicFilter','authorFilter','fmtFilter','sortBy'].forEach(id => {
+    $(id).addEventListener('change', e => {
+      state.pub = $('pubFilter').value; state.topic = $('topicFilter').value; state.author = $('authorFilter').value;
+      state.fmt = $('fmtFilter').value; state.sort = $('sortBy').value;
+      document.querySelectorAll('.fmt-pill').forEach(b => b.classList.toggle('active', b.dataset.fmt === state.fmt));
+      applyFilters();
+    });
+  });
+  $('loadMore').addEventListener('click', renderGrid);
+  $('clearFilters').addEventListener('click', () => clearAll());
+  $('clearSer').addEventListener('click', () => { state.ser = ''; applyFilters(); });
+  $('activeChips').addEventListener('click', e => {
+    const btn = e.target.closest('[data-clear]'); if (!btn) return;
+    const key = btn.dataset.clear;
+    if (key === 'all') return clearAll();
+    if (key === 'q') { state.q = ''; $('bookSearch').value = ''; }
+    else if (key === 'ser') state.ser = '';
+    else if (key === 'fmt') { state.fmt = ''; $('fmtFilter').value = ''; }
+    else { state[key] = ''; $(key + 'Filter').value = ''; }
+    applyFilters();
+  });
+  document.querySelectorAll('.age-card').forEach(btn => btn.addEventListener('click', () => filterByTopic(btn.dataset.topic)));
+
+  /* ── نافذة الكتاب ── */
+  const bookView = $('bookView'), bvPanel = bookView.querySelector('.bv-panel');
+  let currentBook = null, currentNavList = null, lastFocus = null;
+  function findBook(id) { return BOOKS.find(b => +b.id === +id); }
+  function stepBook(delta) {
+    const list = currentNavList || BOOKS, i = list.findIndex(x => x.id === (currentBook && currentBook.id)), next = list[i + delta];
+    if (!next) return;
+    bvPanel.classList.add('swap');
+    setTimeout(() => { location.hash = '#/book/' + next.id; setTimeout(() => bvPanel.classList.remove('swap'), 40); }, 130);
+  }
+  function showBook(id) {
+    const b = findBook(id);
+    if (!b) { showToast('لم يُعثر على هذا الكتاب في الفهرس'); location.hash = '#catalog'; return; }
+    if (!bookView.classList.contains('show')) lastFocus = document.activeElement;
+    currentBook = b;
+    currentNavList = (filtered.length && filtered.some(x => x.id === b.id)) ? filtered : BOOKS;
+    const ni = currentNavList.findIndex(x => x.id === b.id);
+    $('bvPrev').disabled = ni <= 0; $('bvNext').disabled = ni < 0 || ni >= currentNavList.length - 1;
+    $('bvTitle').textContent = b.t;
+    const cover = coverSrc(b), external = safeHttp(window.COVERS && window.COVERS[b.id]);
+    $('bvCover').src = cover; $('bvCover').alt = (external ? 'غلاف كتاب ' : 'غلاف توضيحي لكتاب ') + b.t;
+    $('bvCover').onerror = null;
+    $('bvCoverLink').hidden = !external; if (external) $('bvCoverLink').href = external;
+    $('bvPublisher').textContent = b.pub;
+    const sEl = $('bvSeries'); if (b.ser) { sEl.hidden = false; sEl.textContent = ' ‹ ' + b.ser; } else sEl.hidden = true;
+    $('bvPub2').textContent = b.pub; $('bvSeries2').textContent = b.ser || '—';
+    $('bvFormat').textContent = (b.miss || !bookUrl(b)) ? '—' : String(b.f || '?').toUpperCase();
+    const dlBtn = $('bvDownload'), url = bookUrl(b);
+    let note = $('bvMissNote');
+    if (!url) {
+      dlBtn.hidden = true;
+      if (!note) { note = document.createElement('div'); note.id = 'bvMissNote'; note.className = 'miss-note'; dlBtn.parentNode.insertBefore(note, dlBtn); }
+      note.innerHTML = '<b>هذا العنوان مذكور في الموقع الأصلي لكن لا يتوفر له ملف تحميل.</b><br>يمكنك فتح صفحته الأصلية أدناه للتحقق لاحقاً.';
+    } else {
+      dlBtn.hidden = false; dlBtn.href = url;
+      if (note) note.remove();
+    }
+    const src = sourceHref(b.src);
+    $('bvSource').hidden = !src; if (src) $('bvSource').href = src;
+    const related = BOOKS.filter(x => x.id !== b.id && b.ser && x.ser === b.ser && x.pub === b.pub).slice(0, 12);
+    const fallback = related.length ? related : BOOKS.filter(x => x.id !== b.id && x.pub === b.pub).slice(0, 12);
+    $('bvRelated').innerHTML = fallback.map(cardHTML).join('');
+    document.body.classList.add('viewing-book'); bookView.classList.add('show');
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    requestAnimationFrame(() => $('backToCatalog').focus());
+  }
+  function hideBook() {
+    document.body.classList.remove('viewing-book'); bookView.classList.remove('show'); currentBook = null;
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null;
+  }
+  $('backToCatalog').addEventListener('click', () => closeBookModal());
+  $('bvPrev').addEventListener('click', () => stepBook(-1));
+  $('bvNext').addEventListener('click', () => stepBook(1));
+  document.addEventListener('keydown', e => {
+    if (!bookView.classList.contains('show')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeBookModal(); return; }
+    if (e.key !== 'Tab') return;
+    const focusables = Array.from(bvPanel.querySelectorAll('a[href],button:not([disabled]),input,select,textarea')).filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ── التنقل عبر الهاش ── */
+  function syncHash() {
+    if (!hashReady || bookView.classList.contains('show')) return;
+    const p = new URLSearchParams();
+    ['q','pub','topic','ser','author','fmt','sort'].forEach(k => { if (state[k] && !(k === 'sort' && state[k] === 'site')) p.set(k, state[k]); });
+    const h = p.toString() ? '#/catalog?' + p.toString() : '#catalog';
+    if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
+  }
+  function parseHash() {
+    const h = location.hash || '';
+    if (h.startsWith('#/book/')) { hideBook(); showBook(+h.split('/')[2]); return; }
+    hideBook();
+    if (h.startsWith('#/catalog') || h === '#catalog') {
+      const params = new URLSearchParams((h.split('?')[1] || ''));
+      ['q','pub','topic','ser','author','fmt','sort'].forEach(k => { state[k] = params.get(k) || (k === 'sort' ? 'site' : ''); });
+      $('bookSearch').value = state.q; $('pubFilter').value = state.pub; $('topicFilter').value = state.topic;
+      $('authorFilter').value = state.author; $('fmtFilter').value = state.fmt; $('sortBy').value = state.sort;
+      document.querySelectorAll('.fmt-pill').forEach(b => b.classList.toggle('active', b.dataset.fmt === state.fmt));
+      applyFilters(); goCatalog(); return;
+    }
+    if (h !== '#home') history.replaceState(null, '', location.pathname + location.search + '#home');
+  }
+  window.addEventListener('hashchange', parseHash);
+
+  /* ── تمرير سلس ووظائف عامة ── */
+  let scrollAnimId = null;
+  function smoothScrollTo(target, duration) {
+    if (scrollAnimId) clearInterval(scrollAnimId);
+    const start = window.scrollY || 0, max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const end = Math.max(0, Math.min(target, max)), delta = end - start;
+    if (!delta) return;
+    if (reduceMotion) { window.scrollTo(0, end); return; }
+    const t0 = performance.now();
+    scrollAnimId = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / (duration || 650));
+      const ease = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      window.scrollTo(0, start + delta * ease);
+      if (p >= 1) { clearInterval(scrollAnimId); scrollAnimId = null; }
+    }, 16);
+  }
+  function goCatalog() {
+    const el = $('catalogGrid') || $('catalog');
+    if (el) smoothScrollTo(el.getBoundingClientRect().top + window.scrollY - 120, 650);
+  }
+  function clearAll() {
+    ['q','pub','fmt','topic','ser','author'].forEach(k => { state[k] = ''; }); state.sort = 'site';
+    $('bookSearch').value = ''; ['pubFilter','topicFilter','authorFilter','fmtFilter'].forEach(id => { $(id).value = ''; }); $('sortBy').value = 'site';
+    document.querySelectorAll('.fmt-pill').forEach(b => b.classList.toggle('active', b.dataset.fmt === ''));
+    clearTimeout(debounceTimer); applyFilters(); goCatalog();
+  }
+  function resetToHome(evt) {
+    if (evt) evt.preventDefault();
+    clearAll(); hideBook();
+    if (location.hash !== '#home') history.replaceState(null, '', location.pathname + location.search + '#home');
+    smoothScrollTo(0, 750);
+  }
+  function triggerFilteredSearch() {
+    state.q = ($('bookSearch').value || '').trim();
+    state.pub = ''; state.topic = ''; state.ser = ''; state.author = ''; state.fmt = '';
+    ['pubFilter','topicFilter','authorFilter','fmtFilter'].forEach(id => { $(id).value = ''; });
+    document.querySelectorAll('.fmt-pill').forEach(b => b.classList.toggle('active', b.dataset.fmt === ''));
+    clearTimeout(debounceTimer); applyFilters(); goCatalog();
+  }
+  function filterByTopic(n) {
+    state.topic = TOPIC_FILTER_NAMES.includes(n) ? n : ''; $('topicFilter').value = state.topic;
+    state.q = ''; $('bookSearch').value = ''; state.ser = ''; applyFilters(); goCatalog();
+  }
+  function filterCatalogFormat(v) {
+    state.fmt = v; $('fmtFilter').value = v;
+    document.querySelectorAll('.fmt-pill').forEach(b => b.classList.toggle('active', b.dataset.fmt === v));
+    applyFilters(); goCatalog();
+  }
+  function closeBookModal() {
+    hideBook();
+    const h = '#/catalog' + (state.pub || state.topic || state.ser ? '?' + new URLSearchParams({ pub:state.pub, topic:state.topic, ser:state.ser }).toString() : '');
+    if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
+    goCatalog();
+  }
+  window.resetToHome = resetToHome; window.triggerFilteredSearch = triggerFilteredSearch;
+  window.filterCatalogFormat = filterCatalogFormat; window.filterByTopic = filterByTopic; window.closeBookModal = closeBookModal;
+
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented) return;
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.target === '_blank') return;
+    const href = a.getAttribute('href');
+    if (!href || href === '#' || href.startsWith('#/book/') || href.startsWith('#/catalog')) return;
+    const target = document.getElementById(href.slice(1)); if (!target) return;
+    e.preventDefault();
+    if (location.hash !== href) history.replaceState(null, '', location.pathname + location.search + href);
+    smoothScrollTo(target.getBoundingClientRect().top + window.scrollY - 96, 650);
+  });
+
+  /* ── التهيئة ── */
+  const readyBooks = BOOKS.filter(b => !b.miss && b.d).length;
+  setCounter(0, BOOKS.length);
+  setCounter(1, readyBooks);
+  setCounter(2, new Set(BOOKS.map(b => String(b.ser || '').trim()).filter(Boolean)).size);
+  setCounter(3, BOOKS.length - readyBooks);
+  $('trustTitles').textContent = 'أكثر من ' + fmtNum(Math.floor(BOOKS.length / 1000) * 1000) + ' عنوان مفهرس';
+  $('catalogTotal').textContent = fmtNum(BOOKS.length);
+  $('bookCount').textContent = fmtNum(BOOKS.length);
+  applyFilters(); parseHash(); hashReady = true;
+  if (window.requestIdleCallback) requestIdleCallback(() => haystack()); else setTimeout(() => haystack(), 1200);
+})().catch(e => { console.error('تهيئة المكتبة:', e); });
+</script>
+<script>
+(function () {
+  try {
+    var path = location.pathname || '', qs = location.search || '', hash = location.hash || '';
+    var secret = /(^|\/)admin\/?$/i.test(path) || /(?:^|[?&])admin(?:=[^&]*)?(?:[&#]|$)/i.test(qs) || /(?:^|#)admin(?:[?&#]|$)/i.test(hash);
+    if (!secret) return;
+    document.documentElement.classList.add('admin-mode');
+    var meta = document.createElement('meta'); meta.name = 'robots'; meta.content = 'noindex,nofollow,noarchive'; document.head.appendChild(meta);
+    var root = document.getElementById('adminRoot'); if (root) root.hidden = false;
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'admin.css'; document.head.appendChild(link);
+    var script = document.createElement('script'); script.src = 'admin-ui.js'; document.body.appendChild(script);
+  } catch (e) {}
+})();
+</script>
+
+

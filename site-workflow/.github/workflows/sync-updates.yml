@@ -1,0 +1,43 @@
+name: Sync cover map → updates.json
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-cover-map
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Poll public cover map and merge into updates.json
+        env:
+          COVER_OWNER: edanidev
+          COVER_REPO: library-covers
+          COVER_BRANCH: main
+        run: python site-workflow/scripts/sync_updates.py
+
+      - name: Commit updates.json
+        run: |
+          git add updates.json
+          if git diff --cached --quiet; then
+            echo "updates.json already current."
+            exit 0
+          fi
+          git -c user.name="library-bot" -c user.email="bot@users.noreply.github.com" \
+            commit -m "chore: sync cover map from library-covers [skip ci]"
+          git push
