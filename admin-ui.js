@@ -234,11 +234,12 @@
       </section>
 
       <section class="apanel acard" id="aTabCovers" hidden>
-        <div class="apanel-head"><div><h2>الأغلفة</h2><p class="asub">لا أغلفة مضمّنة في الموقع — أضف رابط صورة كاملاً أو اترك الحقل فارغاً. الحفظ هنا محلي؛ ليظهر الغلاف للزوار صدّر <code>updates.json</code> واستبدله على الاستضافة.</p></div><span class="apanel-badge">روابط فقط</span></div>
+        <div class="apanel-head"><div><h2>الأغلفة</h2><p class="asub">غيّر غلاف أي كتاب مباشرة: زر <b>«تغيير الغلاف»</b> يفتح صور جهازك، يرفع الصورة إلى GitHub ويضيف الربط تلقائياً، ثم يعيد الموقع بناء خريطة الأغلفة خلال دقيقة تقريباً. ويمكنك أيضاً لصق رابط صورة كامل بدل الرفع.</p></div><span class="apanel-badge">رفع تلقائي</span></div>
         <div class="arow atoolbar">
           <div class="asearch"><span aria-hidden="true">⌕</span><input class="agrow" id="aQCovers" placeholder="ابحث عن كتاب لتحديد غلافه" /></div>
           <button class="abtn alt" id="aCheckCovers" type="button">🖼️ فحص الأغلفة</button>
-          <span class="ahint">الصق رابطاً كاملاً يبدأ بـ <code>https://</code> · ثم صدّر <code>updates.json</code></span>
+          <span class="ahint">اختر صورة من جهازك بزر «تغيير الغلاف» · أو الصق رابطاً يبدأ بـ <code>https://</code></span>
+          <input type="file" id="aCoverFile" accept="image/*" hidden />
         </div>
         <div class="atablewrap">
           <table><thead><tr><th>الغلاف</th><th>الكتاب</th><th>رابط الصورة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
@@ -958,11 +959,13 @@
           '<td><b>' + esc(b.t) + '</b><div class="adim">#' + esc(b.id) + '</div></td>' +
           '<td><input id="acov-' + b.id + '" dir="ltr" value="' + esc(cur) + '" placeholder="https://..." /></td>' +
           '<td>' + status + '</td>' +
-          '<td class="anowrap"><button class="abtn sm" data-act="save" data-id="' + b.id + '">حفظ</button> ' +
+          '<td class="anowrap"><button class="abtn sm" data-act="upload" data-id="' + b.id + '">تغيير الغلاف</button> ' +
+          '<button class="abtn alt sm" data-act="save" data-id="' + b.id + '">حفظ</button> ' +
           '<button class="abtn alt sm" data-act="clear" data-id="' + b.id + '">إزالة</button></td></tr>';
       }).join('') || emptyRow(5, $('aQCovers').value.trim() ? 'لا نتائج مطابقة للبحث' : 'لا توجد كتب');
       $('aRowsCovers').querySelectorAll('button').forEach(btn => btn.onclick = () => {
         const id = +btn.dataset.id;
+        if (btn.dataset.act === 'upload') { pickCoverFile(id); return; }
         setCover(id, btn.dataset.act === 'save' ? $('acov-' + id).value : '');
       });
       pager($('aPagerCovers'), 'covers', list.length, renderCovers);
@@ -1091,6 +1094,210 @@
       if (val) state.covers[id] = val; else delete state.covers[id];
       markFlash(id); commit(); toast(val ? 'تم حفظ الغلاف محلياً — صدّر updates.json ليظهر في الموقع' : 'تمت إزالة الغلاف محلياً — صدّر updates.json لتحديث الموقع', 'ok');
     }
+
+    /* ───────── تغيير الغلاف: رفع صورة من الجهاز إلى GitHub ───────── */
+    let coverUploadId = null;
+
+    function sanitizeCoverName(title) {
+      let s = String(title || '').normalize('NFC')
+        .replace(/[<>:"/\\|?*\u0000-\u001f]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^[.\s]+|[.\s]+$/g, '');
+      if (s.length > 90) s = s.slice(0, 90).replace(/[.\s]+$/, '');
+      return s || 'cover';
+    }
+    function readFileDataUrl(file) {
+      return new Promise((ok, no) => {
+        const r = new FileReader();
+        r.onload = () => ok(r.result);
+        r.onerror = () => no(new Error('تعذر قراءة الملف'));
+        r.readAsDataURL(file);
+      });
+    }
+    function loadImageElement(src) {
+      return new Promise((ok, no) => {
+        const im = new Image();
+        im.onload = () => ok(im);
+        im.onerror = () => no(new Error('ملف الصورة غير صالح'));
+        im.src = src;
+      });
+    }
+    async function imageFileToWebp(file) {
+      const img = await loadImageElement(await readFileDataUrl(file));
+      const max = 900;
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      const scale = Math.min(1, max / Math.max(iw, ih));
+      const w = Math.max(1, Math.round(iw * scale)), h = Math.max(1, Math.round(ih * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/webp', 0.86));
+      if (!blob) throw new Error('تعذر تحويل الصورة إلى WebP');
+      return new Uint8Array(await blob.arrayBuffer());
+    }
+    function bytesToBase64(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+      return btoa(bin);
+    }
+    function b64ToText(b64) {
+      const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+    async function ghPutBytes(f, filePath, bytes, message) {
+      const url = ghFileUrl(f, filePath);
+      let sha = '';
+      try { const cur = await ghFetch(url + '?ref=' + ghEnc(f.branch), f.token); sha = cur.sha || ''; }
+      catch (err) { if (!/غير موجود/.test(err.message)) throw err; }
+      const body = { message: message, content: bytesToBase64(bytes), branch: f.branch };
+      if (sha) body.sha = sha;
+      return ghFetch(url, f.token, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+    }
+    function coverRawUrl(f, name) {
+      return 'https://raw.githubusercontent.com/' + f.owner + '/' + f.repo + '/' +
+        encodeURIComponent(f.branch) + '/covers/' + encodeURIComponent(name);
+    }
+    async function appendCoverOverride(f, name, id) {
+      let text = '';
+      try {
+        const cur = await ghFetch(ghFileUrl(f, 'overrides.csv') + '?ref=' + ghEnc(f.branch), f.token);
+        text = b64ToText(cur.content);
+      } catch (err) {
+        if (!/غير موجود/.test(err.message)) throw err;
+        text = 'file,id\n';
+      }
+      const eol = /\r\n/.test(text) ? '\r\n' : '\n';
+      const lines = text.replace(/\r\n/g, '\n').split('\n');
+      const cell = /[",\n]/.test(name) ? '"' + name.replace(/"/g, '""') + '"' : name;
+      const target = cell + ',' + id;
+      // keep the header, drop empty lines and any older mapping for this same book
+      const kept = lines.filter(l => {
+        const t = l.trim();
+        if (!t) return false;
+        if (/^\s*file\s*,\s*id\s*$/i.test(t)) return true;
+        if (t === target) return false;
+        const c = t.lastIndexOf(',');
+        if (c < 0) return true;
+        const idCell = t.slice(c + 1).trim().replace(/^"|"$/g, '');
+        return idCell !== String(id);
+      });
+      if (!kept.length || !/^\s*file\s*,\s*id\s*$/i.test(kept[0])) kept.unshift('file,id');
+      kept.push(target);
+      await ghPutFile(f, 'overrides.csv', kept.join(eol) + eol, 'overrides: ' + name + ' -> ' + id);
+    }
+    async function ghDeleteFile(f, filePath, message) {
+      const url = ghFileUrl(f, filePath);
+      let sha = '';
+      try {
+        const cur = await ghFetch(url + '?ref=' + ghEnc(f.branch), f.token);
+        sha = cur.sha || '';
+      } catch (err) {
+        if (/غير موجود/.test(err.message)) return false;
+        throw err;
+      }
+      if (!sha) return false;
+      await ghFetch(url, f.token, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message, sha: sha, branch: f.branch })
+      });
+      return true;
+    }
+    async function remoteCoverName(f, id) {
+      try {
+        const base = 'https://raw.githubusercontent.com/' + f.owner + '/' + f.repo + '/' +
+          encodeURIComponent(f.branch) + '/';
+        const res = await fetch(base + 'cover-map.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return '';
+        const map = await res.json();
+        const url = map && map[String(id)];
+        if (!url) return '';
+        if (String(url).toLowerCase().indexOf((base + 'covers/').toLowerCase()) !== 0) return '';
+        const file = String(url).split('/').pop();
+        return file ? decodeURIComponent(file) : '';
+      } catch (e) { return ''; }
+    }
+    async function watchPublishedCover(f, id, name) {
+      const url = 'https://raw.githubusercontent.com/' + f.owner + '/' + f.repo + '/' +
+        encodeURIComponent(f.branch) + '/cover-map.json';
+      for (let i = 0; i < 15; i++) {
+        await new Promise(r => setTimeout(r, 8000));
+        try {
+          const res = await fetch(url + '?t=' + Date.now());
+          if (!res.ok) continue;
+          const map = await res.json();
+          const got = map && map[id];
+          const base = got ? decodeURIComponent(String(got).split('/').pop()) : '';
+          if (got && base === name) {
+            state.covers[id] = got; saveLocal();
+            if (currentTab === 'covers') renderCovers();
+            toast('تم التعرف على الغلاف الجديد ونشره في خريطة الموقع', 'ok');
+            return;
+          }
+        } catch (e) {}
+      }
+      toast('تم الرفع، وستكتمل المطابقة بعد قليل — أعد فتح الصفحة لاحقاً', 'info');
+    }
+    function pickCoverFile(id) {
+      const b = books.find(x => +x.id === id);
+      if (!b) return;
+      if (!ghFields().token) {
+        toast('أضف رمز وصول GitHub أولاً من تبويب الإعدادات', 'error');
+        activateTab('tools');
+        const t = $('aGhToken'); if (t) t.focus();
+        return;
+      }
+      coverUploadId = id;
+      const inp = $('aCoverFile');
+      inp.value = '';
+      inp.click();
+    }
+    async function handleCoverFile(file) {
+      const id = coverUploadId;
+      const b = books.find(x => +x.id === id);
+      if (!b || !file) return;
+      if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(file.name || '')) {
+        toast('اختر ملف صورة (JPG أو PNG أو WebP)', 'error'); return;
+      }
+      if (file.size > 12 * 1024 * 1024) { toast('حجم الصورة كبير — الحد 12 ميجابايت', 'error'); return; }
+      const f = ghFields();
+      if (!f.token) { toast('رمز وصول GitHub مطلوب للرفع', 'error'); return; }
+      const btn = document.querySelector('#aRowsCovers button[data-act="upload"][data-id="' + b.id + '"]');
+      if (btn) { btn.disabled = true; btn.textContent = 'جارٍ الرفع…'; }
+      try {
+        const oldName = await remoteCoverName(f, b.id);
+        const bytes = await imageFileToWebp(file);
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        const hash = Array.from(new Uint8Array(digest)).slice(0, 4).map(x => x.toString(16).padStart(2, '0')).join('');
+        const name = sanitizeCoverName(b.t) + ' - ' + b.id + '-' + hash + '.webp';
+        await ghPutBytes(f, 'covers/' + name, bytes, 'cover: ' + b.t + ' (#' + b.id + ')');
+        await appendCoverOverride(f, name, b.id);
+        let cleanup = true;
+        if (oldName && oldName !== name) {
+          try { await ghDeleteFile(f, 'covers/' + oldName, 'replace cover for #' + b.id); }
+          catch (e) { cleanup = false; }
+        }
+        state.covers[b.id] = coverRawUrl(f, name);
+        markFlash(b.id); commit();
+        toast(cleanup ? 'تم رفع الغلاف إلى GitHub — جارٍ انتظار المطابقة…'
+          : 'تم رفع الغلاف، لكن تعذر حذف الصورة القديمة (' + oldName + ') — احذفها يدوياً', cleanup ? 'ok' : 'error');
+        watchPublishedCover(f, b.id, name);
+      } catch (err) {
+        toast('تعذر رفع الغلاف: ' + err.message, 'error');
+        if (btn) { btn.disabled = false; btn.textContent = 'تغيير الغلاف'; }
+      }
+    }
+    $('aCoverFile').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (file) handleCoverFile(file);
+    });
     function saveLinks(id) {
       const b = books.find(x => +x.id === id); if (!b) return;
       const lf = $('alf-' + id), ld = $('ald-' + id), ls = $('als-' + id);
