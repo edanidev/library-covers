@@ -245,6 +245,14 @@ def main() -> None:
     rows = []
     ocr = None
 
+    # normalized title -> book ids, so an exact-title upload is resolved
+    # without scanning the whole catalog (the normal path for big batches).
+    title_index = {}
+    for book in books:
+        t = normalize(book.get("t", ""))
+        if t:
+            title_index.setdefault(t, []).append(int(book["id"]))
+
     for path in files:
         name = path.name
         url = cover_url(name)
@@ -261,6 +269,16 @@ def main() -> None:
             used_ids.add(bid)
             rows.append([name, "seeded", bid, title_of(bid), "", "map", "", url])
             continue
+
+        hint = normalize(GENERIC_PREFIX.sub("", re.sub(r"[_-]+", " ", path.stem)).strip())
+        if not args.all:
+            exact_ids = [bid for bid in title_index.get(hint, ()) if bid not in used_ids]
+            if len(exact_ids) == 1:
+                bid = exact_ids[0]
+                final_map[str(bid)] = url
+                used_ids.add(bid)
+                rows.append([name, "matched", bid, title_of(bid), "1.000", "filename", "", url])
+                continue
 
         name_best = (0.0, None, "")  # score, id, title
         for book in books:
